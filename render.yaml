@@ -1,0 +1,30 @@
+# Blueprint для Render: https://render.com/docs/blueprint-spec
+# Бесплатный план засыпает через 15 минут без запросов, а диск на нём очищается при перезапуске.
+# Для работы ресторана лучше plan: starter и постоянный диск (раскомментируйте блок disk).
+services:
+  - type: web
+    name: madina-restaurant
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: MINI_APP_SHORT_NAME
+        sync: false
+      - key: DATA_DIR
+        value: ./storage
+    # disk:
+    #   name: madina-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (и тогда DATA_DIR=/var/data)

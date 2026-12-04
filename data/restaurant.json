@@ -1,0 +1,18 @@
+{
+  "name": "Madina",
+  "tagline": { "ru": "ресторан", "uz": "restoran" },
+  "city": { "ru": "Алмалык", "uz": "Olmaliq" },
+  "region": { "ru": "Ташкентская область", "uz": "Toshkent viloyati" },
+  "address": { "ru": "", "uz": "" },
+  "landmark": { "ru": "", "uz": "" },
+  "phone": "",
+  "hours": { "ru": "", "uz": "" },
+  "mapUrl": "",
+  "instagram": "",
+  "orderModes": ["here", "takeaway", "delivery"],
+  "payments": ["cash", "card"],
+  "delivery": {
+    "fee": null,
+    "minOrder": 0
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "categories": [
+    { "id": "lamb", "icon": "🥩", "name": { "ru": "Баранина", "uz": "Qo'y go'shti" } },
+    { "id": "beef", "icon": "🐂", "name": { "ru": "Говядина", "uz": "Mol go'shti" } },
+    { "id": "chicken", "icon": "🍗", "name": { "ru": "Курица", "uz": "Tovuq" } },
+    { "id": "signature", "icon": "⭐", "name": { "ru": "Фирменные", "uz": "Firmali" } },
+    { "id": "veg", "icon": "🥗", "name": { "ru": "Овощи", "uz": "Sabzavot" } }
+  ],
+  "items": [
+    {
+      "id": "lamb",
+      "category": "lamb",
+      "name": { "ru": "Шашлык из баранины", "uz": "Qo'y go'shtidan shashlik" },
+      "description": {
+        "ru": "Сочная баранина на углях, с маринованным луком и зеленью.",
+        "uz": "Ko'mirda pishirilgan suvli qo'y go'shti, tuzlangan piyoz va ko'katlar bilan."
+      },
+      "price": 32000,
+      "time": "15–20",
+      "rating": 4.9,
+      "reviews": "120+",
+      "image": "/img/menu/lamb.webp",
+      "popular": true
+    },
+    {
+      "id": "beef",
+      "category": "beef",
+      "name": { "ru": "Шашлык из говядины", "uz": "Mol go'shtidan shashlik" },
+      "description": {
+        "ru": "Говядина на шампуре с луком, жаренная на углях.",
+        "uz": "Ko'mirda pishirilgan mol go'shti, piyoz bilan."
+      },
+      "price": 28000,
+      "time": "15–20",
+      "rating": 4.8,
+      "image": "/img/menu/beef.webp",
+      "popular": true
+    },
+    {
+      "id": "chicken",
+      "category": "chicken",
+      "name": { "ru": "Шашлык из курицы", "uz": "Tovuq go'shtidan shashlik" },
+      "description": {
+        "ru": "Нежная курица с красным луком, жаренная на углях.",
+        "uz": "Ko'mirda pishirilgan yumshoq tovuq go'shti, qizil piyoz bilan."
+      },
+      "price": 22000,
+      "time": "10–15",
+      "rating": 4.7,
+      "image": "/img/menu/chicken.webp",
+      "popular": true
+    },
+    {
+      "id": "wings",
+      "category": "chicken",
+      "name": { "ru": "Шашлык из куриных крылышек", "uz": "Tovuq qanotchalaridan shashlik" },
+      "description": {
+        "ru": "Куриные крылышки на мангале с хрустящей корочкой.",
+        "uz": "Mangalda pishirilgan qarsildoq tovuq qanotchalari."
+      },
+      "price": 20000,
+      "time": "15–20",
+      "rating": 4.8,
+      "reviews": "110+",
+      "image": "/img/menu/wings.webp",
+      "popular": true
+    },
+    {
+      "id": "lula",
+      "category": "lamb",
+      "name": { "ru": "Шашлык люля-кебаб", "uz": "Lyulya-kabob shashlik" },
+      "description": {
+        "ru": "Рубленое мясо со специями на шампуре, подаём на лаваше.",
+        "uz": "Ziravorli qiyma go'sht sixda, lavash ustida tortiladi."
+      },
+      "price": 25000,
+      "time": "15–20",
+      "rating": 4.7,
+      "reviews": "95+",
+      "image": "/img/menu/lula.webp",
+      "popular": true
+    },
+    {
+      "id": "napoleon",
+      "category": "signature",
+      "name": { "ru": "Шашлык «Наполеон»", "uz": "«Napoleon» shashligi" },
+      "description": {
+        "ru": "Фирменный слоёный шашлык ресторана Madina.",
+        "uz": "Madina restoranining firmali qatlamli shashligi."
+      },
+      "price": 35000,
+      "time": "15–20",
+      "rating": 4.8,
+      "reviews": "95+",
+      "image": "/img/menu/napoleon.webp",
+      "popular": true
+    },
+    {
+      "id": "marvarid",
+      "category": "signature",
+      "name": { "ru": "Шашлык «Марварид»", "uz": "«Marvarid» shashligi" },
+      "description": {
+        "ru": "Фирменный шашлык ресторана Madina.",
+        "uz": "Madina restoranining firmali shashligi."
+      },
+      "price": 32000,
+      "time": "15–20",
+      "rating": 4.8,
+      "image": "/img/menu/marvarid.webp",
+      "popular": true
+    },
+    {
+      "id": "veg",
+      "category": "veg",
+      "name": { "ru": "Овощной шашлык", "uz": "Sabzavotli shashlik" },
+      "description": {
+        "ru": "Томаты, перец, цукини и лук на углях.",
+        "uz": "Ko'mirda pishirilgan pomidor, qalampir, qovoqcha va piyoz."
+      },
+      "price": 15000,
+      "time": "10–15",
+      "rating": 4.7,
+      "image": "/img/menu/veg.webp",
+      "popular": true
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+import { Bot, InlineKeyboard } from 'grammy';
+import { config, webAppUrl } from './config.js';
+import { menu, restaurant } from './data.js';
+import {
+  STATUSES,
+  actionLabel,
+  cookingTime,
+  customerText,
+  formatAdminMessage,
+  nextActions,
+  parseStatusCallback,
+  statusCallbackData,
+  statusLine,
+} from './orders.js';
+import { escapeHtml, formatPhone, formatPrice, tr } from './util.js';
+
+const langOf = (ctx) => ((ctx.from?.language_code || '').startsWith('uz') ? 'uz' : 'ru');
+
+const T = {
+  start: {
+    ru: (name) =>
+      `Ассаламу алейкум${name ? `, ${name}` : ''}! 👋\n\n` +
+      'Это бот ресторана Madina в Алмалыке. Откройте меню, выберите шашлык — ' +
+      'заказ сразу попадёт на кухню, а статус мы пришлём сюда.',
+    uz: (name) =>
+      `Assalomu alaykum${name ? `, ${name}` : ''}! 👋\n\n` +
+      "Bu Olmaliqdagi Madina restoranining boti. Menyuni oching, shashlik tanlang — " +
+      "buyurtma darhol oshxonaga boradi, holatini esa shu yerga yuboramiz.",
+  },
+  openMenu: { ru: '🍢 Открыть меню', uz: '🍢 Menyuni ochish' },
+  menuHint: {
+    ru: 'Нажмите кнопку ниже, чтобы открыть меню 👇',
+    uz: 'Menyuni ochish uchun quyidagi tugmani bosing 👇',
+  },
+  menuSoon: {
+    ru: 'Меню скоро появится здесь. Пока можно заказать по телефону.',
+    uz: "Menyu tez orada shu yerda paydo bo'ladi. Hozircha telefon orqali buyurtma bering.",
+  },
+  help: {
+    ru: '/menu — открыть меню\n/contacts — адрес и телефон\n\nЗаказ оформляется прямо в меню: добавьте блюда в корзину и подтвердите.',
+    uz: "/menu — menyuni ochish\n/contacts — manzil va telefon\n\nBuyurtma menyuning o'zida rasmiylashtiriladi: taomlarni savatga qo'shing va tasdiqlang.",
+  },
+  contactsTitle: { ru: 'Ресторан Madina', uz: 'Madina restorani' },
+  landmark: { ru: 'Ориентир', uz: "Mo'ljal" },
+};
+
+function menuKeyboard(lang) {
+  const url = webAppUrl();
+  return url ? new InlineKeyboard().webApp(T.openMenu[lang], url) : undefined;
+}
+
+export function contactsText(lang) {
+  const r = restaurant;
+  const e = escapeHtml;
+  const lines = [`<b>${T.contactsTitle[lang]}</b>`];
+  const address = [tr(r.city, lang), tr(r.address, lang)].filter(Boolean).join(', ');
+  lines.push(`📍 ${e(address)}`);
+  if (tr(r.landmark, lang)) lines.push(`🧭 ${T.landmark[lang]}: ${e(tr(r.landmark, lang))}`);
+  if (tr(r.hours, lang)) lines.push(`🕒 ${e(tr(r.hours, lang))}`);
+  if (r.phone) lines.push(`📞 ${e(formatPhone(r.phone))}`);
+  if (r.mapUrl) lines.push(`🗺 <a href="${e(r.mapUrl)}">${lang === 'uz' ? 'Xaritada' : 'На карте'}</a>`);
+  if (r.instagram) lines.push(`📷 <a href="https://instagram.com/${e(r.instagram.replace(/^@/, ''))}">Instagram</a>`);
+  return lines.join('\n');
+}
+
+function statusKeyboard(status, order) {
+  const kb = new InlineKeyboard();
+  for (const action of nextActions(status, order.mode)) {
+    kb.text(actionLabel(action), statusCallbackData(action, order));
+  }
+  return kb;
+}
+
+function stopListKeyboard(stopList) {
+  const stopped = new Set(stopList);
+  const kb = new InlineKeyboard();
+  for (const item of menu.items) {
+    kb.text(`${stopped.has(item.id) ? '⛔' : '✅'} ${tr(item.name, 'ru')}`, `sl:${item.id}`).row();
+  }
+  return kb;
+}
+
+/**
+ * Создаёт бота. Без BOT_TOKEN возвращает null — сайт и Mini App
+ * при этом продолжают работать (удобно для локальной разработки).
+ */
+export function createBot({ store, botInfo } = {}) {
+  if (!config.botToken) return null;
+
+  const bot = new Bot(config.botToken, botInfo ? { botInfo } : undefined);
+  let username = config.botUsername;
+
+  const isAdmin = (ctx) =>
+    (config.adminChatId && String(ctx.chat?.id) === String(config.adminChatId)) ||
+    (ctx.from && config.adminIds.includes(ctx.from.id));
+
+  // ---------- Гости ----------
+
+  bot.command('start', async (ctx) => {
+    const lang = langOf(ctx);
+    const kb = menuKeyboard(lang);
+    await ctx.reply(T.start[lang](ctx.from?.first_name), { reply_markup: kb });
+    if (!kb) await ctx.reply(T.menuSoon[lang]);
+  });
+
+  bot.command('menu', async (ctx) => {
+    const lang = langOf(ctx);
+    const kb = menuKeyboard(lang);
+    await ctx.reply(kb ? T.menuHint[lang] : T.menuSoon[lang], { reply_markup: kb });
+  });
+
+  bot.command('contacts', (ctx) =>
+    ctx.reply(contactsText(langOf(ctx)), { parse_mode: 'HTML', link_preview_options: { is_disabled: true } }),
+  );
+
+  bot.command('help', (ctx) => ctx.reply(T.help[langOf(ctx)]));
+
+  // Узнать ID чата — нужен для ADMIN_CHAT_ID.
+  bot.command('id', (ctx) =>
+    ctx.reply(`chat id: <code>${ctx.chat.id}</code>\nuser id: <code>${ctx.from?.id}</code>`, { parse_mode: 'HTML' }),
+  );
+
+  // ---------- Сотрудники ----------
+
+  bot.command('stop', async (ctx) => {
+    if (!isAdmin(ctx)) return;
+    await ctx.reply('Стоп-лист: нажмите на блюдо, чтобы убрать его из меню или вернуть.\n✅ — в продаже, ⛔ — закончилось.', {
+      reply_markup: stopListKeyboard(store.stopList),
+    });
+  });
+
+  bot.callbackQuery(/^sl:(.+)$/, async (ctx) => {
+    if (!isAdmin(ctx)) return ctx.answerCallbackQuery({ text: 'Нет доступа', show_alert: true });
+    const id = ctx.match[1];
+    const item = menu.items.find((i) => i.id === id);
+    if (!item) return ctx.answerCallbackQuery();
+    const stopped = store.toggleStop(id);
+    await ctx.editMessageReplyMarkup({ reply_markup: stopListKeyboard(store.stopList) }).catch(() => {});
+    await ctx.answerCallbackQuery({ text: `${tr(item.name, 'ru')}: ${stopped ? 'в стоп-листе' : 'снова в продаже'}` });
+  });
+
+  bot.command('today', async (ctx) => {
+    if (!isAdmin(ctx)) return;
+    const { count, sum } = store.todayStats();
+    await ctx.reply(`Сегодня (UTC): заказов — ${count}, на сумму ${formatPrice(sum)}.`);
+  });
+
+  bot.callbackQuery(/^s:/, async (ctx) => {
+    if (!isAdmin(ctx)) return ctx.answerCallbackQuery({ text: 'Нет доступа', show_alert: true });
+    const p = parseStatusCallback(ctx.callbackQuery.data);
+    if (!p) return ctx.answerCallbackQuery();
+
+    const stored = store.getOrder(p.no);
+    if (stored && (stored.status === p.status || ['done', 'cancelled'].includes(stored.status))) {
+      return ctx.answerCallbackQuery({ text: `Заказ №${p.no}: ${STATUSES[stored.status].label}` });
+    }
+    store.setStatus(p.no, p.status);
+
+    // Меняем только последнюю строку сообщения («Статус: …»), остальное не трогаем.
+    const msg = ctx.callbackQuery.message;
+    if (msg?.text) {
+      const start = msg.text.lastIndexOf('\n') + 1;
+      const who = ctx.from?.first_name ? ` · ${ctx.from.first_name}` : '';
+      const line = `${statusLine(p.status)}${who}`;
+      const entities = (msg.entities || []).filter((e) => e.offset + e.length <= start);
+      entities.push({ type: 'bold', offset: start, length: line.length });
+      const order = { no: p.no, mode: p.mode, lang: p.lang, customer: { tgId: p.chatId } };
+      await ctx
+        .editMessageText(msg.text.slice(0, start) + line, {
+          entities,
+          reply_markup: statusKeyboard(p.status, order),
+          link_preview_options: { is_disabled: true },
+        })
+        .catch((err) => console.warn('[bot] editMessageText:', err.description || err.message));
+    }
+
+    if (p.chatId) {
+      const text = customerText(p.status, p.lang, {
+        no: p.no,
+        mode: p.mode,
+        time: stored ? cookingTime(stored.lines) : null,
+        phone: restaurant.phone,
+      });
+      if (text) {
+        await bot.api
+          .sendMessage(p.chatId, text)
+          .catch((err) => console.warn('[bot] клиенту не доставлено:', err.description || err.message));
+      }
+    }
+    await ctx.answerCallbackQuery({ text: STATUSES[p.status].label });
+  });
+
+  // Контакт, отправленный из Mini App (requestContact), отдельно не обрабатываем.
+  bot.on('message:contact', () => {});
+
+  bot.on('message', async (ctx) => {
+    if (ctx.chat.type !== 'private') return;
+    const lang = langOf(ctx);
+    const kb = menuKeyboard(lang);
+    await ctx.reply(kb ? T.menuHint[lang] : T.menuSoon[lang], { reply_markup: kb });
+  });
+
+  bot.catch((err) => console.error('[bot]', err.error?.description || err.error?.message || err.message));
+
+  // ---------- Уведомления о заказах ----------
+
+  async function notifyNewOrder(order) {
+    if (!config.adminChatId) throw new Error('ADMIN_CHAT_ID не задан');
+    const msg = await bot.api.sendMessage(config.adminChatId, formatAdminMessage(order), {
+      parse_mode: 'HTML',
+      reply_markup: statusKeyboard('new', order),
+      link_preview_options: { is_disabled: true },
+    });
+    store.attachMessage(order.no, msg.chat.id, msg.message_id);
+
+    if (order.location) {
+      await bot.api
+        .sendLocation(config.adminChatId, order.location.lat, order.location.lng, {
+          reply_parameters: { message_id: msg.message_id },
+        })
+        .catch(() => {});
+    }
+
+    if (order.customer.tgId) {
+      await bot.api
+        .sendMessage(order.customer.tgId, customerText('received', order.lang, order))
+        .catch((err) => console.warn('[bot] подтверждение клиенту:', err.description || err.message));
+    }
+  }
+
+  async function init() {
+    const me = await bot.api.getMe();
+    username = me.username;
+    console.log(`[bot] @${username}, режим: ${config.botMode}`);
+
+    const guestCommands = (lang) => [
+      { command: 'menu', description: lang === 'uz' ? 'Menyuni ochish' : 'Открыть меню' },
+      { command: 'contacts', description: lang === 'uz' ? 'Manzil va telefon' : 'Адрес и телефон' },
+      { command: 'help', description: lang === 'uz' ? 'Yordam' : 'Помощь' },
+    ];
+    await bot.api.setMyCommands(guestCommands('ru'));
+    await bot.api.setMyCommands(guestCommands('uz'), { language_code: 'uz' });
+    if (config.adminChatId) {
+      await bot.api
+        .setMyCommands(
+          [
+            { command: 'stop', description: 'Стоп-лист блюд' },
+            { command: 'today', description: 'Заказы за сегодня' },
+            { command: 'id', description: 'ID этого чата' },
+          ],
+          { scope: { type: 'chat', chat_id: config.adminChatId } },
+        )
+        .catch((err) => console.warn('[bot] команды для чата ресторана:', err.description || err.message));
+    }
+
+    const url = webAppUrl();
+    if (url) {
+      await bot.api.setChatMenuButton({ menu_button: { type: 'web_app', text: 'Меню', web_app: { url } } });
+    } else {
+      console.warn('[bot] PUBLIC_URL не https — кнопка Mini App не настроена');
+    }
+
+    if (config.botMode === 'webhook') {
+      await bot.api.setWebhook(`${config.publicUrl}/tg/${config.webhookSecret}`, {
+        secret_token: config.webhookSecret,
+        allowed_updates: ['message', 'callback_query'],
+      });
+    } else {
+      await bot.api.deleteWebhook();
+      bot.start({ allowed_updates: ['message', 'callback_query'] }).catch((err) => console.error('[bot] polling:', err.message));
+    }
+  }
+
+  return {
+    bot,
+    init,
+    notifyNewOrder,
+    get username() {
+      return username;
+    },
+  };
+}

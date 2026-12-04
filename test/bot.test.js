@@ -1,0 +1,133 @@
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const dataDir = mkdtempSync(join(tmpdir(), 'madina-bot-'));
+process.env.BOT_TOKEN = '123456:TEST-token';
+process.env.ADMIN_CHAT_ID = '-1001';
+process.env.PUBLIC_URL = 'https://madina.example';
+process.env.DATA_DIR = dataDir;
+
+const { createBot } = await import('../src/bot.js');
+const { buildOrder } = await import('../src/orders.js');
+const { Store } = await import('../src/store.js');
+
+after(() => rmSync(dataDir, { recursive: true, force: true }));
+
+const store = new Store(dataDir);
+const service = createBot({
+  store,
+  botInfo: { id: 1, is_bot: true, first_name: 'Madina', username: 'madina_test_bot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false },
+});
+
+// Вместо Telegram API — запись вызовов.
+const calls = [];
+let messageId = 500;
+service.bot.api.config.use(async (prev, method, payload) => {
+  calls.push({ method, payload });
+  const result =
+    method === 'sendMessage'
+      ? { message_id: ++messageId, date: 0, chat: { id: Number(payload.chat_id), type: 'private' }, text: payload.text }
+      : true;
+  return { ok: true, result };
+});
+
+let updateId = 1;
+const callbackUpdate = (data, { chatId = -1001, fromId = 9, text, entities } = {}) => ({
+  update_id: updateId++,
+  callback_query: {
+    id: String(updateId),
+    from: { id: fromId, is_bot: false, first_name: 'Повар' },
+    chat_instance: '1',
+    data,
+    message: { message_id: 501, date: 0, chat: { id: chatId, type: 'supergroup', title: 'Кухня' }, text, entities },
+  },
+});
+
+test('/start присылает кнопку Mini App', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate({
+    update_id: updateId++,
+    message: {
+      message_id: 1,
+      date: 0,
+      chat: { id: 77, type: 'private', first_name: 'Азиз' },
+      from: { id: 77, is_bot: false, first_name: 'Азиз', language_code: 'uz' },
+      text: '/start',
+      entities: [{ type: 'bot_command', offset: 0, length: 6 }],
+    },
+  });
+  const msg = calls.find((c) => c.method === 'sendMessage');
+  assert.match(msg.payload.text, /Assalomu alaykum, Азиз/);
+  assert.equal(msg.payload.reply_markup.inline_keyboard[0][0].web_app.url, 'https://madina.example/app/');
+});
+
+test('новый заказ: сообщение в чат ресторана и подтверждение клиенту', async () => {
+  calls.length = 0;
+  const order = store.createOrder(
+    buildOrder(
+      { mode: 'delivery', address: 'ул. Навои, 5', phone: '+998901234567', location: { lat: 40.84, lng: 69.6 }, items: [{ id: 'lamb', qty: 1 }] },
+      { tgUser: { id: 77, first_name: 'Азиз' } },
+    ),
+  );
+  await service.notifyNewOrder(order);
+
+  const [admin, location, customer] = calls;
+  assert.equal(admin.method, 'sendMessage');
+  assert.equal(admin.payload.chat_id, '-1001');
+  assert.equal(admin.payload.parse_mode, 'HTML');
+  assert.deepEqual(
+    admin.payload.reply_markup.inline_keyboard[0].map((b) => b.text),
+    ['✅ Принять', '❌ Отменить'],
+  );
+  assert.equal(location.method, 'sendLocation');
+  assert.equal(customer.payload.chat_id, 77);
+  assert.match(customer.payload.text, new RegExp(`Заказ №${order.no} получен`));
+  assert.equal(store.getOrder(order.no).adminMessage.messageId, messageId - 1);
+});
+
+test('кнопка статуса меняет последнюю строку и уведомляет клиента', async () => {
+  const order = store.state.orders.at(-1);
+  const text = `🆕 Заказ №${order.no} · 🚗 Доставка\n\n1 × Шашлык из баранины\n\nСтатус: 🆕 Новый`;
+  const entities = [{ type: 'bold', offset: 0, length: 14 }];
+  calls.length = 0;
+
+  await service.bot.handleUpdate(callbackUpdate(`s:a:${order.no}:77:d:r`, { text, entities }));
+
+  const edit = calls.find((c) => c.method === 'editMessageText');
+  assert.equal(edit.payload.text.split('\n').at(-1), 'Статус: ✅ Принят, готовится · Повар');
+  assert.deepEqual(edit.payload.entities[0], entities[0]);
+  assert.deepEqual(
+    edit.payload.reply_markup.inline_keyboard[0].map((b) => b.text),
+    ['🚗 Передан курьеру', '❌ Отменить'],
+  );
+  const notify = calls.find((c) => c.method === 'sendMessage');
+  assert.equal(notify.payload.chat_id, '77');
+  assert.match(notify.payload.text, /принят и уже готовится\. Примерно 15–20 мин/);
+  assert.equal(store.getOrder(order.no).status, 'accepted');
+
+  // Повторное нажатие той же кнопки ничего не меняет.
+  calls.length = 0;
+  await service.bot.handleUpdate(callbackUpdate(`s:a:${order.no}:77:d:r`, { text, entities }));
+  assert.equal(calls.filter((c) => c.method === 'sendMessage').length, 0);
+});
+
+test('чужой чат не может менять статусы', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate(callbackUpdate('s:c:101:77:h:r', { chatId: 555, fromId: 555, text: 'x' }));
+  const answer = calls.find((c) => c.method === 'answerCallbackQuery');
+  assert.equal(answer.payload.text, 'Нет доступа');
+  assert.equal(calls.some((c) => c.method === 'editMessageText'), false);
+});
+
+test('стоп-лист переключается кнопкой', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate(callbackUpdate('sl:veg', { text: 'Стоп-лист' }));
+  assert.deepEqual(store.stopList, ['veg']);
+  const markup = calls.find((c) => c.method === 'editMessageReplyMarkup').payload.reply_markup;
+  assert.ok(markup.inline_keyboard.some((row) => row[0].text === '⛔ Овощной шашлык'));
+  await service.bot.handleUpdate(callbackUpdate('sl:veg', { text: 'Стоп-лист' }));
+  assert.deepEqual(store.stopList, []);
+});
