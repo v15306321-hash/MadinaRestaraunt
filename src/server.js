@@ -1,6 +1,9 @@
 import express from 'express';
 import { webhookCallback } from 'grammy';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assetUrl } from './assets.js';
 import { config } from './config.js';
 import { publicMenu } from './data.js';
 import { OrderError, buildOrder, formatAdminMessage } from './orders.js';
@@ -122,13 +125,22 @@ export function createApp({ store, botService = null, renderSite, links }) {
     );
   });
 
+  // Страница Mini App: подставляем адрес баннера с меткой версии, чтобы preload совпал с картинкой в меню.
+  app.get(['/app/', '/app/index.html'], async (req, res) => {
+    const html = await readFile(join(publicDir, 'app', 'index.html'), 'utf8');
+    res.set('Cache-Control', 'no-cache');
+    res.type('html').send(html.replaceAll('"/img/hero.webp"', `"${assetUrl('/img/hero.webp')}"`));
+  });
+
   app.use(
     express.static(publicDir, {
       index: ['index.html'],
       setHeaders(res, path) {
-        // HTML/CSS/JS перепроверяются при каждом открытии, чтобы обновления сразу доходили до Telegram.
-        if (/\.(html|css|js|json)$/.test(path)) res.set('Cache-Control', 'no-cache');
-        else res.set('Cache-Control', 'public, max-age=604800');
+        // Файлы с меткой версии (?v=…) не меняются: новое содержимое получает новый адрес.
+        if (res.req?.query?.v) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+        else if (/\.woff2$/.test(path)) res.set('Cache-Control', 'public, max-age=604800');
+        // Остальное перепроверяется при каждом открытии, чтобы обновления сразу доходили до Telegram.
+        else res.set('Cache-Control', 'no-cache');
       },
     }),
   );

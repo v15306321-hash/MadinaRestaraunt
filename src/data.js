@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { assetUrl } from './assets.js';
 import { tr } from './util.js';
 
 const dataDir = new URL('../data/', import.meta.url);
@@ -9,6 +10,7 @@ export const restaurant = readJson('restaurant.json');
 export const itemsById = new Map(menu.items.map((item) => [item.id, item]));
 
 validateMenu(menu);
+for (const item of menu.items) item.image = assetUrl(item.image);
 
 function validateMenu(m) {
   const categoryIds = new Set(m.categories.map((c) => c.id));
@@ -43,6 +45,7 @@ export function publicMenu(stopList = []) {
       payments: restaurant.payments,
       delivery: restaurant.delivery,
     },
+    assets: { hero: assetUrl('/img/hero.webp') },
     categories: menu.categories,
     items: menu.items.map((item) => ({ ...item, available: !stopped.has(item.id) })),
   };

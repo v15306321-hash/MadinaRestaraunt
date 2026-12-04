@@ -124,5 +124,22 @@ test('Mini App и статика доступны', async () => {
   assert.match(await appPage.text(), /telegram-web-app\.js/);
   const img = await fetch(`${base}/img/menu/lamb.webp`);
   assert.equal(img.status, 200);
-  assert.match(img.headers.get('cache-control'), /max-age/);
+  assert.equal(img.headers.get('cache-control'), 'no-cache');
+});
+
+test('у картинок метка версии по содержимому, такие адреса кэшируются надолго', async () => {
+  const data = await (await fetch(`${base}/api/menu`)).json();
+  for (const item of data.items) assert.match(item.image, /^\/img\/menu\/[\w-]+\.webp\?v=[0-9a-f]{10}$/);
+  assert.match(data.assets.hero, /^\/img\/hero\.webp\?v=[0-9a-f]{10}$/);
+
+  const img = await fetch(base + data.items[0].image);
+  assert.equal(img.status, 200);
+  assert.match(img.headers.get('cache-control'), /immutable/);
+
+  const site = await (await fetch(`${base}/`)).text();
+  assert.ok(site.includes(data.items[0].image));
+  assert.match(site, /\/img\/madina-poster\.webp\?v=[0-9a-f]{10}/);
+
+  const appPage = await (await fetch(`${base}/app/`)).text();
+  assert.ok(appPage.includes(`href="${data.assets.hero}"`));
 });

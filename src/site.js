@@ -1,4 +1,5 @@
 import { config } from './config.js';
+import { assetUrl } from './assets.js';
 import { menu, restaurant } from './data.js';
 import { escapeHtml as e, formatPhone, formatPrice, tr } from './util.js';
 
@@ -194,7 +195,7 @@ function jsonLd(lang, base) {
       ...(tr(r.address, lang) ? { streetAddress: tr(r.address, lang) } : {}),
     },
     ...(r.phone ? { telephone: r.phone } : {}),
-    ...(base ? { url: `${base}/`, image: `${base}/img/og.jpg` } : {}),
+    ...(base ? { url: `${base}/`, image: `${base}${assetUrl('/img/og.jpg')}` } : {}),
     hasMenu: {
       '@type': 'Menu',
       hasMenuSection: [
@@ -288,7 +289,7 @@ function build(lang, links, notFound) {
   <meta property="og:title" content="${e(c.title)}">
   <meta property="og:description" content="${e(c.description)}">
   <meta property="og:locale" content="${lang === 'uz' ? 'uz_UZ' : 'ru_RU'}">
-  ${base ? `<meta property="og:url" content="${base}${home}"><meta property="og:image" content="${base}/img/og.jpg">` : '<meta property="og:image" content="/img/og.jpg">'}
+  ${base ? `<meta property="og:url" content="${base}${home}"><meta property="og:image" content="${base}${assetUrl('/img/og.jpg')}">` : `<meta property="og:image" content="${assetUrl('/img/og.jpg')}">`}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -391,7 +392,7 @@ ${header}
           <li>${e(c.facts.time(timeRange()))}</li>
         </ul>
         <div class="hero-photo" data-enter style="--i:5">
-          <img src="/img/hero.webp" alt="" width="1092" height="374" fetchpriority="high">
+          <img src="${assetUrl('/img/hero.webp')}" alt="" width="1092" height="374" fetchpriority="high">
         </div>
       </div>
       <div class="phone" data-enter style="--i:2">
@@ -455,7 +456,7 @@ ${header}
           <dl class="info">${infoRows}</dl>
           <div class="visit-actions">${visitButtons}</div>
         </div>
-        <div class="visit-photo"><img src="/img/madina-poster.webp" alt="${e(c.posterAlt)}" width="1280" height="955" loading="lazy" decoding="async"></div>
+        <div class="visit-photo"><img src="${assetUrl('/img/madina-poster.webp')}" alt="${e(c.posterAlt)}" width="1280" height="955" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

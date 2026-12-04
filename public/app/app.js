@@ -403,7 +403,7 @@ const views = {
       `<button type="button" class="chip" data-action="category" data-id="${id}" aria-pressed="${state.category === id}"><span class="emo" aria-hidden="true">${emo}</span>${esc(label)}</button>`;
     return `
       <section class="banner">
-        <img src="/img/hero.webp" alt="" width="1092" height="374" fetchpriority="high">
+        <img src="${esc(state.data.assets?.hero || '/img/hero.webp')}" alt="" width="1092" height="374" fetchpriority="high">
         <h1>${t('bannerTitle')}</h1>
       </section>
       <div class="chips" role="group" aria-label="${esc(t('popular'))}">
