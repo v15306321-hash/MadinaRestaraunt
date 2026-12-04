@@ -73,6 +73,7 @@ const COPY = {
     notFoundText: 'Возможно, ссылка устарела. Меню — на главной.',
     toHome: 'На главную',
     menuSection: 'Шашлык',
+    posterAlt: 'Шашлык Madina на шампурах с лепёшкой и соусом',
   },
   uz: {
     title: 'Madina — Olmaliqda ko‘mirda pishirilgan shashlik: menyu va buyurtma',
@@ -144,6 +145,7 @@ const COPY = {
     notFoundText: 'Havola eskirgan boʻlishi mumkin. Menyu — bosh sahifada.',
     toHome: 'Bosh sahifaga',
     menuSection: 'Shashlik',
+    posterAlt: 'Madina shashligi sixlarda, non va sous bilan',
   },
 };
 
@@ -218,7 +220,7 @@ function card(item, lang, appHref) {
     ? `<span class="pill rating"><span class="star" aria-hidden="true">★</span> ${e(item.rating)}${item.reviews ? ` <span class="rev">(${e(item.reviews)})</span>` : ''}</span>`
     : '';
   return `<article class="card" data-category="${e(item.category)}">
-      <div class="card-photo"><img src="${e(item.image)}" alt="${e(name)}" width="648" height="320" loading="lazy" decoding="async"></div>
+      <div class="card-photo"><img src="${e(item.image)}" alt="${e(name)}" width="960" height="720" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <h3 class="card-title">${e(name)}</h3>
         <div class="card-meta">
@@ -453,7 +455,7 @@ ${header}
           <dl class="info">${infoRows}</dl>
           <div class="visit-actions">${visitButtons}</div>
         </div>
-        <div class="visit-photo"><img src="/img/hero.webp" alt="" width="1092" height="374" loading="lazy"></div>
+        <div class="visit-photo"><img src="/img/madina-poster.webp" alt="${e(c.posterAlt)}" width="1280" height="955" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

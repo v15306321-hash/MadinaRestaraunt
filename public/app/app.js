@@ -367,7 +367,7 @@ function cardHtml(item) {
   const name = L(item.name);
   return `<article class="card${item.available ? '' : ' is-off'}" data-id="${item.id}">
     <button type="button" class="card-hit" data-action="open-item" data-id="${item.id}" aria-label="${esc(t('details', { name }))}"></button>
-    <div class="card-photo"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" width="648" height="320"></div>
+    <div class="card-photo"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" width="960" height="720"></div>
     <div class="card-body">
       <h3 class="card-title">${esc(name)}</h3>
       <div class="card-meta">
@@ -780,7 +780,7 @@ function renderSheet() {
     if (!item) return closeSheet();
     const qty = state.cart[item.id] || 0;
     sheet.setAttribute('aria-label', L(item.name));
-    sheet.innerHTML = `<div class="sheet-photo"><img src="${esc(item.image)}" alt="${esc(L(item.name))}" width="648" height="320">${ratingBadge(item)}</div>
+    sheet.innerHTML = `<div class="sheet-photo"><img src="${esc(item.image)}" alt="${esc(L(item.name))}" width="960" height="720">${ratingBadge(item)}</div>
       <h2>${esc(L(item.name))}</h2>
       ${L(item.description) ? `<p class="desc">${esc(L(item.description))}</p>` : ''}
       <div class="sheet-meta"><span class="price">${money(item.price)}</span><span class="pill">${icons.clock}${esc(item.time)} ${t('min')}</span></div>
