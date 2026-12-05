@@ -1,127 +1,384 @@
 {
   "categories": [
-    { "id": "lamb", "icon": "🥩", "name": { "ru": "Баранина", "uz": "Qo'y go'shti" } },
-    { "id": "beef", "icon": "🐂", "name": { "ru": "Говядина", "uz": "Mol go'shti" } },
-    { "id": "chicken", "icon": "🍗", "name": { "ru": "Курица", "uz": "Tovuq" } },
-    { "id": "signature", "icon": "⭐", "name": { "ru": "Фирменные", "uz": "Firmali" } },
-    { "id": "veg", "icon": "🥗", "name": { "ru": "Овощи", "uz": "Sabzavot" } }
+    {
+      "id": "smoothie",
+      "icon": "🥤",
+      "name": {
+        "ru": "Смузи",
+        "uz": "Smuzi"
+      }
+    },
+    {
+      "id": "matcha",
+      "icon": "🍵",
+      "name": {
+        "ru": "Матча",
+        "uz": "Matcha"
+      }
+    },
+    {
+      "id": "coffee",
+      "icon": "☕",
+      "name": {
+        "ru": "Кофе",
+        "uz": "Qahva"
+      }
+    },
+    {
+      "id": "cakes",
+      "icon": "🍰",
+      "name": {
+        "ru": "Торты",
+        "uz": "Tortlar"
+      }
+    }
   ],
   "items": [
     {
-      "id": "lamb",
-      "category": "lamb",
-      "name": { "ru": "Шашлык из баранины", "uz": "Qo'y go'shtidan shashlik" },
+      "id": "strawberry-matcha",
+      "category": "matcha",
+      "name": {
+        "ru": "Клубничная матча",
+        "uz": "Qulupnayli matcha"
+      },
       "description": {
-        "ru": "Сочная баранина на углях, с маринованным луком и зеленью.",
-        "uz": "Ko'mirda pishirilgan suvli qo'y go'shti, tuzlangan piyoz va ko'katlar bilan."
+        "ru": "Слои: клубничное пюре, молоко и матча. Сверху свежая клубника.",
+        "uz": "Qatlamlar: qulupnay pyuresi, sut va matcha. Ustida yangi qulupnay."
+      },
+      "ingredients": {
+        "ru": "клубника, молоко, матча",
+        "uz": "qulupnay, sut, matcha"
+      },
+      "price": 45000,
+      "image": "/img/menu/strawberry-matcha.webp",
+      "thumb": "/img/menu/strawberry-matcha-480.webp",
+      "time": "3–5",
+      "popular": true
+    },
+    {
+      "id": "citrus",
+      "category": "smoothie",
+      "name": {
+        "ru": "Цитрус",
+        "uz": "Sitrus"
+      },
+      "description": {
+        "ru": "Смузи из апельсина, мандарина и грейпфрута с лимоном и лаймом.",
+        "uz": "Apelsin, mandarin va greypfrutdan smuzi, limon va laym bilan."
+      },
+      "ingredients": {
+        "ru": "апельсин, мандарин, грейпфрут",
+        "uz": "apelsin, mandarin, greypfrut"
+      },
+      "price": 39000,
+      "image": "/img/menu/citrus.webp",
+      "thumb": "/img/menu/citrus-480.webp",
+      "time": "3–5",
+      "popular": true
+    },
+    {
+      "id": "matcha-velvet-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Матча и красный бархат",
+        "uz": "Matcha va qizil baxmal"
+      },
+      "description": {
+        "ru": "Бисквит с матчей и красный бархат, сливочный крем, клубника и черника.",
+        "uz": "Matchali biskvit va qizil baxmal, qaymoqli krem, qulupnay va chernika."
+      },
+      "price": 42000,
+      "image": "/img/menu/matcha-velvet-cake.webp",
+      "thumb": "/img/menu/matcha-velvet-cake-480.webp",
+      "popular": true
+    },
+    {
+      "id": "berry-mango",
+      "category": "smoothie",
+      "name": {
+        "ru": "Клубника и манго",
+        "uz": "Qulupnay va mango"
+      },
+      "description": {
+        "ru": "Клубнично-банановый смузи с прослойками манго.",
+        "uz": "Qulupnay va bananli smuzi, mango qatlamlari bilan."
+      },
+      "ingredients": {
+        "ru": "клубника, банан, манго",
+        "uz": "qulupnay, banan, mango"
+      },
+      "price": 39000,
+      "image": "/img/menu/berry-mango.webp",
+      "thumb": "/img/menu/berry-mango-480.webp",
+      "time": "3–5",
+      "popular": true
+    },
+    {
+      "id": "berry-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Ягодный торт",
+        "uz": "Rezavorli tort"
+      },
+      "description": {
+        "ru": "Ягодный бисквит, сливочный крем, джем из малины и ежевики.",
+        "uz": "Rezavorli biskvit, qaymoqli krem, malina va maymunjon jemi."
+      },
+      "price": 42000,
+      "image": "/img/menu/berry-cake.webp",
+      "thumb": "/img/menu/berry-cake-480.webp",
+      "popular": true
+    },
+    {
+      "id": "green",
+      "category": "smoothie",
+      "name": {
+        "ru": "Зелёный",
+        "uz": "Yashil"
+      },
+      "description": {
+        "ru": "Шпинат и киви с прослойками манго, ананас и банан.",
+        "uz": "Ismaloq va kivi, mango qatlamlari, ananas va banan."
+      },
+      "ingredients": {
+        "ru": "шпинат, киви, манго, ананас",
+        "uz": "ismaloq, kivi, mango, ananas"
+      },
+      "price": 39000,
+      "image": "/img/menu/green.webp",
+      "thumb": "/img/menu/green-480.webp",
+      "time": "3–5",
+      "popular": true
+    },
+    {
+      "id": "matcha-oreo",
+      "category": "matcha",
+      "name": {
+        "ru": "Матча-орео",
+        "uz": "Matcha-oreo"
+      },
+      "description": {
+        "ru": "Матча с молоком на слое шоколадного печенья.",
+        "uz": "Shokoladli pechenye qatlami ustida sutli matcha."
+      },
+      "ingredients": {
+        "ru": "матча, молоко, печенье",
+        "uz": "matcha, sut, pechenye"
+      },
+      "price": 45000,
+      "image": "/img/menu/matcha-oreo.webp",
+      "thumb": "/img/menu/matcha-oreo-480.webp",
+      "time": "3–5"
+    },
+    {
+      "id": "citrus-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Цитрусовый торт",
+        "uz": "Sitrusli tort"
+      },
+      "description": {
+        "ru": "Апельсиновый бисквит, лимонный курд и сливочный крем.",
+        "uz": "Apelsinli biskvit, limon kurdi va qaymoqli krem."
+      },
+      "price": 38000,
+      "image": "/img/menu/citrus-cake.webp",
+      "thumb": "/img/menu/citrus-cake-480.webp"
+    },
+    {
+      "id": "iced-latte",
+      "category": "coffee",
+      "name": {
+        "ru": "Айс-латте",
+        "uz": "Ays-latte"
+      },
+      "description": {
+        "ru": "Эспрессо и холодное молоко со льдом.",
+        "uz": "Espresso va muzli sovuq sut."
+      },
+      "ingredients": {
+        "ru": "эспрессо, молоко, лёд",
+        "uz": "espresso, sut, muz"
       },
       "price": 32000,
-      "time": "15–20",
-      "rating": 4.9,
-      "reviews": "120+",
-      "image": "/img/menu/lamb.webp",
-      "popular": true
+      "image": "/img/menu/iced-latte.webp",
+      "thumb": "/img/menu/iced-latte-480.webp",
+      "time": "3–5"
     },
     {
-      "id": "beef",
-      "category": "beef",
-      "name": { "ru": "Шашлык из говядины", "uz": "Mol go'shtidan shashlik" },
-      "description": {
-        "ru": "Говядина на шампуре с луком, жаренная на углях.",
-        "uz": "Ko'mirda pishirilgan mol go'shti, piyoz bilan."
+      "id": "choco-coconut",
+      "category": "smoothie",
+      "name": {
+        "ru": "Шоколад и кокос",
+        "uz": "Shokolad va kokos"
       },
-      "price": 28000,
-      "time": "15–20",
-      "rating": 4.8,
-      "image": "/img/menu/beef.webp",
-      "popular": true
-    },
-    {
-      "id": "chicken",
-      "category": "chicken",
-      "name": { "ru": "Шашлык из курицы", "uz": "Tovuq go'shtidan shashlik" },
       "description": {
-        "ru": "Нежная курица с красным луком, жаренная на углях.",
-        "uz": "Ko'mirda pishirilgan yumshoq tovuq go'shti, qizil piyoz bilan."
+        "ru": "Шоколадный смузи с кокосом, сверху кокосовая стружка.",
+        "uz": "Kokosli shokoladli smuzi, ustida kokos qirindisi."
       },
-      "price": 22000,
-      "time": "10–15",
-      "rating": 4.7,
-      "image": "/img/menu/chicken.webp",
-      "popular": true
-    },
-    {
-      "id": "wings",
-      "category": "chicken",
-      "name": { "ru": "Шашлык из куриных крылышек", "uz": "Tovuq qanotchalaridan shashlik" },
-      "description": {
-        "ru": "Куриные крылышки на мангале с хрустящей корочкой.",
-        "uz": "Mangalda pishirilgan qarsildoq tovuq qanotchalari."
+      "ingredients": {
+        "ru": "шоколад, кокос",
+        "uz": "shokolad, kokos"
       },
-      "price": 20000,
-      "time": "15–20",
-      "rating": 4.8,
-      "reviews": "110+",
-      "image": "/img/menu/wings.webp",
-      "popular": true
+      "price": 42000,
+      "image": "/img/menu/choco-coconut.webp",
+      "thumb": "/img/menu/choco-coconut-480.webp",
+      "time": "3–5"
     },
     {
-      "id": "lula",
-      "category": "lamb",
-      "name": { "ru": "Шашлык люля-кебаб", "uz": "Lyulya-kabob shashlik" },
+      "id": "matcha-oreo-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Торт матча-орео",
+        "uz": "Matcha-oreo torti"
+      },
       "description": {
-        "ru": "Рубленое мясо со специями на шампуре, подаём на лаваше.",
-        "uz": "Ziravorli qiyma go'sht sixda, lavash ustida tortiladi."
+        "ru": "Шоколадный бисквит с печеньем, бисквит с матчей и сливочный крем.",
+        "uz": "Pechenyeli shokoladli biskvit, matchali biskvit va qaymoqli krem."
+      },
+      "price": 42000,
+      "image": "/img/menu/matcha-oreo-cake.webp",
+      "thumb": "/img/menu/matcha-oreo-cake-480.webp"
+    },
+    {
+      "id": "matcha-latte",
+      "category": "matcha",
+      "name": {
+        "ru": "Айс-матча латте",
+        "uz": "Ays-matcha latte"
+      },
+      "description": {
+        "ru": "Японская матча и холодное молоко со льдом.",
+        "uz": "Yapon matchasi va muzli sovuq sut."
+      },
+      "ingredients": {
+        "ru": "матча, молоко, лёд",
+        "uz": "matcha, sut, muz"
+      },
+      "price": 39000,
+      "image": "/img/menu/matcha-latte.webp",
+      "thumb": "/img/menu/matcha-latte-480.webp",
+      "time": "3–5"
+    },
+    {
+      "id": "matcha-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Торт матча",
+        "uz": "Matcha torti"
+      },
+      "description": {
+        "ru": "Бисквит с матчей, крем из матчи и сливочный крем.",
+        "uz": "Matchali biskvit, matcha kremi va qaymoqli krem."
+      },
+      "price": 39000,
+      "image": "/img/menu/matcha-cake.webp",
+      "thumb": "/img/menu/matcha-cake-480.webp"
+    },
+    {
+      "id": "berry-peanut",
+      "category": "smoothie",
+      "name": {
+        "ru": "Ягоды и арахис",
+        "uz": "Rezavor va yeryong‘oq"
+      },
+      "description": {
+        "ru": "Смузи из черники, малины и ежевики с арахисовой пастой.",
+        "uz": "Chernika, malina va maymunjondan smuzi, yeryong‘oq pastasi bilan."
+      },
+      "ingredients": {
+        "ru": "черника, малина, арахис",
+        "uz": "chernika, malina, yeryong‘oq"
+      },
+      "price": 42000,
+      "image": "/img/menu/berry-peanut.webp",
+      "thumb": "/img/menu/berry-peanut-480.webp",
+      "time": "3–5"
+    },
+    {
+      "id": "marble-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Мраморный торт с ягодами",
+        "uz": "Rezavorli marmar tort"
+      },
+      "description": {
+        "ru": "Ванильно-шоколадный бисквит, ягодный джем и сливочный крем.",
+        "uz": "Vanil-shokoladli biskvit, rezavor jem va qaymoqli krem."
+      },
+      "price": 38000,
+      "image": "/img/menu/marble-cake.webp",
+      "thumb": "/img/menu/marble-cake-480.webp"
+    },
+    {
+      "id": "berry-peanut-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Торт ягоды и арахис",
+        "uz": "Rezavor va yeryong‘oq torti"
+      },
+      "description": {
+        "ru": "Ягодный бисквит, крем с арахисовой пастой, сверху гранола.",
+        "uz": "Rezavorli biskvit, yeryong‘oq pastali krem, ustida granola."
+      },
+      "price": 42000,
+      "image": "/img/menu/berry-peanut-cake.webp",
+      "thumb": "/img/menu/berry-peanut-cake-480.webp"
+    },
+    {
+      "id": "blueberry-matcha",
+      "category": "matcha",
+      "name": {
+        "ru": "Матча с черникой",
+        "uz": "Chernikali matcha"
+      },
+      "description": {
+        "ru": "Черничное пюре, молоко и матча.",
+        "uz": "Chernika pyuresi, sut va matcha."
+      },
+      "ingredients": {
+        "ru": "черника, молоко, матча",
+        "uz": "chernika, sut, matcha"
+      },
+      "price": 43000,
+      "image": "/img/menu/blueberry-matcha.webp",
+      "thumb": "/img/menu/blueberry-matcha-480.webp",
+      "time": "3–5"
+    },
+    {
+      "id": "choco-coffee-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Шоколадно-кофейный торт",
+        "uz": "Shokolad-qahva torti"
+      },
+      "description": {
+        "ru": "Шоколадный бисквит, кофейный крем и шоколадная стружка.",
+        "uz": "Shokoladli biskvit, qahvali krem va shokolad qirindisi."
+      },
+      "price": 39000,
+      "image": "/img/menu/choco-coffee-cake.webp",
+      "thumb": "/img/menu/choco-coffee-cake-480.webp"
+    },
+    {
+      "id": "americano",
+      "category": "coffee",
+      "name": {
+        "ru": "Айс-американо",
+        "uz": "Ays-amerikano"
+      },
+      "description": {
+        "ru": "Эспрессо, холодная вода и лёд.",
+        "uz": "Espresso, sovuq suv va muz."
+      },
+      "ingredients": {
+        "ru": "эспрессо, вода, лёд",
+        "uz": "espresso, suv, muz"
       },
       "price": 25000,
-      "time": "15–20",
-      "rating": 4.7,
-      "reviews": "95+",
-      "image": "/img/menu/lula.webp",
-      "popular": true
-    },
-    {
-      "id": "napoleon",
-      "category": "signature",
-      "name": { "ru": "Шашлык «Наполеон»", "uz": "«Napoleon» shashligi" },
-      "description": {
-        "ru": "Фирменный слоёный шашлык ресторана Madina.",
-        "uz": "Madina restoranining firmali qatlamli shashligi."
-      },
-      "price": 35000,
-      "time": "15–20",
-      "rating": 4.8,
-      "reviews": "95+",
-      "image": "/img/menu/napoleon.webp",
-      "popular": true
-    },
-    {
-      "id": "marvarid",
-      "category": "signature",
-      "name": { "ru": "Шашлык «Марварид»", "uz": "«Marvarid» shashligi" },
-      "description": {
-        "ru": "Фирменный шашлык ресторана Madina.",
-        "uz": "Madina restoranining firmali shashligi."
-      },
-      "price": 32000,
-      "time": "15–20",
-      "rating": 4.8,
-      "image": "/img/menu/marvarid.webp",
-      "popular": true
-    },
-    {
-      "id": "veg",
-      "category": "veg",
-      "name": { "ru": "Овощной шашлык", "uz": "Sabzavotli shashlik" },
-      "description": {
-        "ru": "Томаты, перец, цукини и лук на углях.",
-        "uz": "Ko'mirda pishirilgan pomidor, qalampir, qovoqcha va piyoz."
-      },
-      "price": 15000,
-      "time": "10–15",
-      "rating": 4.7,
-      "image": "/img/menu/veg.webp",
-      "popular": true
+      "image": "/img/menu/americano.webp",
+      "thumb": "/img/menu/americano-480.webp",
+      "time": "3–5"
     }
   ]
 }

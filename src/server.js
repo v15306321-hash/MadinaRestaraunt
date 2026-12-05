@@ -82,7 +82,7 @@ export function createApp({ store, botService = null, renderSite, links }) {
       try {
         await botService.notifyNewOrder(saved);
       } catch (err) {
-        console.error(`[orders] №${saved.no} не доставлен в чат ресторана:`, err.description || err.message);
+        console.error(`[orders] №${saved.no} не доставлен в чат бара:`, err.description || err.message);
         store.setStatus(saved.no, 'cancelled');
         return res.status(502).json({ ok: false, error: 'notify_failed' });
       }
@@ -125,11 +125,15 @@ export function createApp({ store, botService = null, renderSite, links }) {
     );
   });
 
-  // Страница Mini App: подставляем адрес баннера с меткой версии, чтобы preload совпал с картинкой в меню.
+  // Страница Mini App: подставляем адреса постера акции с меткой версии, чтобы preload совпал с картинкой в меню.
   app.get(['/app/', '/app/index.html'], async (req, res) => {
     const html = await readFile(join(publicDir, 'app', 'index.html'), 'utf8');
     res.set('Cache-Control', 'no-cache');
-    res.type('html').send(html.replaceAll('"/img/hero.webp"', `"${assetUrl('/img/hero.webp')}"`));
+    res.type('html').send(
+      html
+        .replaceAll('/img/promo-900.webp', assetUrl('/img/promo-900.webp'))
+        .replaceAll('/img/promo.webp', assetUrl('/img/promo.webp')),
+    );
   });
 
   app.use(

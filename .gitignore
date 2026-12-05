@@ -4,3 +4,4 @@ storage/
 shots/
 .DS_Store
 *.log
+.taste-skill/

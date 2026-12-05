@@ -1,18 +1,58 @@
 {
-  "name": "Madina",
-  "tagline": { "ru": "ресторан", "uz": "restoran" },
-  "city": { "ru": "Алмалык", "uz": "Olmaliq" },
-  "region": { "ru": "Ташкентская область", "uz": "Toshkent viloyati" },
-  "address": { "ru": "", "uz": "" },
-  "landmark": { "ru": "", "uz": "" },
+  "name": "roots",
+  "tagline": {
+    "ru": "smoothie bar",
+    "uz": "smoothie bar"
+  },
+  "kind": {
+    "ru": "Смузи-бар",
+    "uz": "Smuzi-bar"
+  },
+  "city": {
+    "ru": "",
+    "uz": ""
+  },
+  "region": {
+    "ru": "",
+    "uz": ""
+  },
+  "address": {
+    "ru": "",
+    "uz": ""
+  },
+  "landmark": {
+    "ru": "",
+    "uz": ""
+  },
   "phone": "",
-  "hours": { "ru": "", "uz": "" },
+  "hours": {
+    "ru": "",
+    "uz": ""
+  },
   "mapUrl": "",
   "instagram": "",
-  "orderModes": ["here", "takeaway", "delivery"],
-  "payments": ["cash", "card"],
+  "promo": {
+    "title": {
+      "ru": "Акция 1+1=3",
+      "uz": "Aksiya 1+1=3"
+    },
+    "text": {
+      "ru": "Два напитка — третий в подарок.",
+      "uz": "Ikki ichimlik — uchinchisi sovg‘a."
+    }
+  },
+  "orderModes": [
+    "here",
+    "takeaway",
+    "delivery"
+  ],
+  "payments": [
+    "cash",
+    "card"
+  ],
   "delivery": {
     "fee": null,
     "minOrder": 0
-  }
+  },
+  "pricesAssumed": true
 }

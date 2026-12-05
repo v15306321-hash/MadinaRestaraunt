@@ -11,20 +11,20 @@ import {
 } from '../src/orders.js';
 import { normalizePhone } from '../src/util.js';
 
-const base = { mode: 'takeaway', name: 'Азиз', phone: '+998 90 123 45 67', items: [{ id: 'lamb', qty: 2 }] };
+const base = { mode: 'takeaway', name: 'Азиз', phone: '+998 90 123 45 67', items: [{ id: 'strawberry-matcha', qty: 2 }] };
 const fails = (payload, code, opts) =>
   assert.throws(() => buildOrder(payload, opts), (err) => err instanceof OrderError && err.code === code);
 
 test('цены считаются по серверному меню, а не по данным клиента', () => {
-  const order = buildOrder({ ...base, items: [{ id: 'lamb', qty: 2, price: 1 }, { id: 'veg', qty: 1 }, { id: 'lamb', qty: 1 }] });
+  const order = buildOrder({ ...base, items: [{ id: 'strawberry-matcha', qty: 2, price: 1 }, { id: 'americano', qty: 1 }, { id: 'strawberry-matcha', qty: 1 }] });
   assert.deepEqual(
     order.lines.map((l) => [l.id, l.qty, l.sum]),
     [
-      ['lamb', 3, 96000],
-      ['veg', 1, 15000],
+      ['strawberry-matcha', 3, 135000],
+      ['americano', 1, 25000],
     ],
   );
-  assert.equal(order.total, 111000);
+  assert.equal(order.total, 160000);
   assert.equal(order.customer.phone, '+998901234567');
   assert.equal(order.source, 'web');
 });
@@ -32,9 +32,9 @@ test('цены считаются по серверному меню, а не п
 test('проверяет позиции и количество', () => {
   fails({ ...base, items: [] }, 'empty_cart');
   fails({ ...base, items: [{ id: 'pizza', qty: 1 }] }, 'unknown_item');
-  fails({ ...base, items: [{ id: 'lamb', qty: 0 }] }, 'bad_qty');
-  fails({ ...base, items: [{ id: 'lamb', qty: 1.5 }] }, 'bad_qty');
-  fails(base, 'item_unavailable', { stopList: ['lamb'] });
+  fails({ ...base, items: [{ id: 'strawberry-matcha', qty: 0 }] }, 'bad_qty');
+  fails({ ...base, items: [{ id: 'strawberry-matcha', qty: 1.5 }] }, 'bad_qty');
+  fails(base, 'item_unavailable', { stopList: ['strawberry-matcha'] });
 });
 
 test('проверяет контакты и режим', () => {
@@ -57,7 +57,7 @@ test('доставка: адрес или геолокация', () => {
 
 test('в зале из Telegram телефон не обязателен, имя берётся из профиля', () => {
   const order = buildOrder(
-    { mode: 'here', table: '7', items: [{ id: 'beef', qty: 1 }] },
+    { mode: 'here', table: '7', items: [{ id: 'iced-latte', qty: 1 }] },
     { tgUser: { id: 5, first_name: 'Дилноза', username: 'diln' } },
   );
   assert.equal(order.customer.name, 'Дилноза');
@@ -95,16 +95,16 @@ test('переходы статусов зависят от режима', () =>
   assert.deepEqual(nextActions('done', 'here'), []);
 });
 
-test('сообщение для ресторана экранирует HTML и заканчивается статусом', () => {
+test('сообщение для бара экранирует HTML и заканчивается статусом', () => {
   const order = { ...buildOrder({ ...base, name: '<b>Хакер</b>', comment: 'без лука & острого' }), no: 101 };
   const text = formatAdminMessage(order);
   assert.ok(text.includes('&lt;b&gt;Хакер&lt;/b&gt;'));
   assert.ok(text.includes('без лука &amp; острого'));
-  assert.ok(text.includes('2 × Шашлык из баранины — 64'));
+  assert.ok(text.includes('2 × Клубничная матча — 90'));
   assert.equal(text.split('\n').at(-1), 'Статус: 🆕 Новый');
 });
 
-test('время приготовления — по самому долгому блюду', () => {
-  assert.equal(cookingTime([{ id: 'veg' }, { id: 'lamb' }]), '15–20');
-  assert.equal(cookingTime([{ id: 'veg' }]), '10–15');
+test('время приготовления — по самой долгой позиции; у тортов его нет', () => {
+  assert.equal(cookingTime([{ id: 'berry-cake' }, { id: 'americano' }]), '3–5');
+  assert.equal(cookingTime([{ id: 'berry-cake' }]), null);
 });

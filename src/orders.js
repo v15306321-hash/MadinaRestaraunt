@@ -223,7 +223,7 @@ export function statusLine(status) {
   return `Статус: ${STATUSES[status]?.label || status}`;
 }
 
-/** Сообщение в чат ресторана (HTML). Последняя строка — статус, её меняют кнопки. */
+/** Сообщение в чат бара (HTML). Последняя строка — статус, её меняют кнопки. */
 export function formatAdminMessage(order) {
   const e = escapeHtml;
   const out = [];
@@ -267,25 +267,25 @@ const CUSTOMER_TEXT = {
   received: {
     ru: (o) =>
       [
-        `Спасибо! Заказ №${o.no} получен 🔥`,
+        `Спасибо! Заказ №${o.no} получен 🥤`,
         '',
         ...o.lines.map((l) => lineText(l, 'ru')),
         '',
         `Итого: ${formatPrice(o.total, 'ru')}${o.deliveryFeeUnknown ? ' + доставка' : ''}`,
         `${MODE_ICONS[o.mode]} ${MODE_LABELS[o.mode].ru}`,
         '',
-        'Как только ресторан подтвердит заказ, пришлём сообщение сюда.',
+        'Как только бар подтвердит заказ, пришлём сообщение сюда.',
       ].join('\n'),
     uz: (o) =>
       [
-        `Rahmat! №${o.no} buyurtma qabul qilindi 🔥`,
+        `Rahmat! №${o.no} buyurtma qabul qilindi 🥤`,
         '',
         ...o.lines.map((l) => lineText(l, 'uz')),
         '',
         `Jami: ${formatPrice(o.total, 'uz')}${o.deliveryFeeUnknown ? ' + yetkazib berish' : ''}`,
         `${MODE_ICONS[o.mode]} ${MODE_LABELS[o.mode].uz}`,
         '',
-        'Restoran buyurtmani tasdiqlashi bilan shu yerga xabar yuboramiz.',
+        'Bar buyurtmani tasdiqlashi bilan shu yerga xabar yuboramiz.',
       ].join('\n'),
   },
   accepted: {

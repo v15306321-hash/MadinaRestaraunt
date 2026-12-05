@@ -1,4 +1,4 @@
-// Madina — Telegram Mini App (меню, корзина, оформление заказа).
+// roots — Telegram Mini App смузи-бара (меню, корзина, оформление заказа).
 // Работает и внутри Telegram, и в обычном браузере (заказ с сайта).
 
 const tg = window.Telegram?.WebApp;
@@ -10,10 +10,9 @@ const useTgButtons = tgVersion('6.1');
 
 const I18N = {
   ru: {
-    restaurant: 'ресторан',
-    bannerTitle: 'Горячее<br>с мангала',
+    restaurant: 'smoothie bar',
     all: 'Все',
-    popular: 'Популярные шашлыки',
+    popular: 'Хиты roots',
     min: 'мин',
     add: 'Добавить',
     addName: 'Добавить «{name}»',
@@ -24,14 +23,14 @@ const I18N = {
     added: '«{name}» в корзине',
     modes: { here: 'Здесь', takeaway: 'С собой', delivery: 'Доставка' },
     modeHint: {
-      here: 'Поесть в ресторане — принесём к столу',
-      takeaway: 'Приготовим, а вы заберёте сами',
-      delivery: 'Привезём по городу',
+      here: 'В зале — принесём к вашему столу',
+      takeaway: 'Приготовим, а вы заберёте у стойки',
+      delivery: 'Привезём по вашему адресу',
     },
-    modeTitle: 'Как вы хотите поесть?',
+    modeTitle: 'Как получить заказ?',
     cart: 'Корзина',
     cartEmptyTitle: 'Корзина пока пустая',
-    cartEmptyText: 'Добавьте шашлык из меню — он появится здесь.',
+    cartEmptyText: 'Добавьте смузи или торт из меню — они появятся здесь.',
     toMenu: 'Перейти в меню',
     clear: 'Очистить',
     cartButton: 'Корзина · {total}',
@@ -43,7 +42,7 @@ const I18N = {
     deliveryLater: 'уточнит оператор',
     total: 'Итого',
     checkout: 'Оформление',
-    howToEat: 'Как поедите',
+    howToEat: 'Как получите заказ',
     contacts: 'Контакты',
     name: 'Имя',
     namePh: 'Как к вам обращаться',
@@ -69,25 +68,25 @@ const I18N = {
     commentPh: 'Пожелания к заказу',
     honeypot: 'Не заполняйте это поле',
     successTitle: 'Заказ №{no} принят!',
-    successTg: 'Ресторан уже видит заказ. Статус пришлём в чат с ботом.',
-    successWeb: 'Ресторан уже видит заказ. Мы перезвоним, чтобы подтвердить его.',
+    successTg: 'Бар уже видит заказ. Статус пришлём в чат с ботом.',
+    successWeb: 'Бар уже видит заказ. Мы перезвоним, чтобы подтвердить его.',
     myOrders: 'Мои заказы',
     ordersEmptyTitle: 'Заказов пока нет',
     ordersEmptyText: 'Здесь появятся ваши заказы и их статусы.',
     close: 'Закрыть',
     back: 'Назад',
     search: 'Поиск',
-    searchPh: 'Шашлык, люля, курица…',
+    searchPh: 'Матча, манго, торт…',
     nothingFound: 'Ничего не нашли. Попробуйте другое слово.',
     profile: 'Профиль',
     language: 'Язык',
     yourData: 'Ваши данные',
     saved: 'Сохраняем на этом устройстве, чтобы не вводить заново.',
-    restaurantInfo: 'Ресторан Madina',
+    restaurantInfo: 'roots — смузи-бар',
     call: 'Позвонить',
     onMap: 'Открыть на карте',
     openInTelegram: 'Заказывать в Telegram',
-    site: 'Сайт ресторана',
+    site: 'Сайт roots',
     loadError: 'Не удалось загрузить меню. Проверьте интернет.',
     retry: 'Повторить',
     statuses: {
@@ -110,16 +109,15 @@ const I18N = {
       rate_limited: 'Слишком много заказов подряд. Подождите несколько минут.',
       auth_failed: 'Сессия Telegram устарела. Закройте и снова откройте меню.',
       orders_unavailable: 'Онлайн-заказы временно не принимаются. Позвоните нам.',
-      notify_failed: 'Заказ не дошёл до ресторана. Попробуйте ещё раз или позвоните.',
+      notify_failed: 'Заказ не дошёл до бара. Попробуйте ещё раз или позвоните.',
       network: 'Нет связи с сервером. Проверьте интернет и попробуйте снова.',
       default: 'Что-то пошло не так. Попробуйте ещё раз.',
     },
   },
   uz: {
-    restaurant: 'restoran',
-    bannerTitle: 'Mangaldan<br>issiq taomlar',
+    restaurant: 'smoothie bar',
     all: 'Hammasi',
-    popular: 'Mashhur shashliklar',
+    popular: 'roots xitlari',
     min: 'daq',
     add: "Qo'shish",
     addName: '«{name}»ni qo\'shish',
@@ -130,14 +128,14 @@ const I18N = {
     added: '«{name}» savatda',
     modes: { here: 'Shu yerda', takeaway: 'Olib ketish', delivery: 'Yetkazish' },
     modeHint: {
-      here: 'Restoranda ovqatlanish — stolga olib kelamiz',
-      takeaway: "Tayyorlaymiz, o'zingiz olib ketasiz",
-      delivery: "Shahar bo'ylab yetkazib beramiz",
+      here: 'Shu yerda — stolingizga olib kelamiz',
+      takeaway: 'Tayyorlaymiz, peshtaxtadan olib ketasiz',
+      delivery: 'Manzilingizga yetkazib beramiz',
     },
-    modeTitle: 'Qanday ovqatlanasiz?',
+    modeTitle: 'Buyurtmani qanday olasiz?',
     cart: 'Savat',
     cartEmptyTitle: "Savat hozircha bo'sh",
-    cartEmptyText: "Menyudan shashlik qo'shing — u shu yerda paydo bo'ladi.",
+    cartEmptyText: "Menyudan smuzi yoki tort qo'shing — ular shu yerda paydo bo'ladi.",
     toMenu: "Menyuga o'tish",
     clear: 'Tozalash',
     cartButton: 'Savat · {total}',
@@ -149,7 +147,7 @@ const I18N = {
     deliveryLater: 'operator aytadi',
     total: 'Jami',
     checkout: 'Rasmiylashtirish',
-    howToEat: 'Qanday ovqatlanasiz',
+    howToEat: 'Buyurtmani qanday olasiz',
     contacts: "Bog'lanish",
     name: 'Ism',
     namePh: 'Sizga qanday murojaat qilaylik',
@@ -175,25 +173,25 @@ const I18N = {
     commentPh: 'Buyurtma bo‘yicha istaklar',
     honeypot: "Bu maydonni to'ldirmang",
     successTitle: '№{no} buyurtma qabul qilindi!',
-    successTg: "Restoran buyurtmani ko'rdi. Holatini bot chatiga yuboramiz.",
-    successWeb: "Restoran buyurtmani ko'rdi. Tasdiqlash uchun qo'ng'iroq qilamiz.",
+    successTg: "Bar buyurtmani ko'rdi. Holatini bot chatiga yuboramiz.",
+    successWeb: "Bar buyurtmani ko'rdi. Tasdiqlash uchun qo'ng'iroq qilamiz.",
     myOrders: 'Buyurtmalarim',
     ordersEmptyTitle: "Hozircha buyurtmalar yo'q",
     ordersEmptyText: "Bu yerda buyurtmalaringiz va ularning holati ko'rinadi.",
     close: 'Yopish',
     back: 'Orqaga',
     search: 'Qidiruv',
-    searchPh: 'Shashlik, lyulya, tovuq…',
+    searchPh: 'Matcha, mango, tort…',
     nothingFound: "Hech narsa topilmadi. Boshqa so'z bilan urinib ko'ring.",
     profile: 'Profil',
     language: 'Til',
     yourData: "Ma'lumotlaringiz",
     saved: 'Qayta kiritmaslik uchun shu qurilmada saqlaymiz.',
-    restaurantInfo: 'Madina restorani',
+    restaurantInfo: 'roots — smuzi-bar',
     call: "Qo'ng'iroq qilish",
     onMap: 'Xaritada ochish',
     openInTelegram: 'Telegramda buyurtma berish',
-    site: 'Restoran sayti',
+    site: 'roots sayti',
     loadError: "Menyuni yuklab bo'lmadi. Internetni tekshiring.",
     retry: 'Qayta urinish',
     statuses: {
@@ -216,7 +214,7 @@ const I18N = {
       rate_limited: 'Juda ko‘p buyurtma. Bir necha daqiqa kuting.',
       auth_failed: 'Telegram sessiyasi eskirgan. Menyuni yopib, qayta oching.',
       orders_unavailable: 'Onlayn buyurtmalar vaqtincha qabul qilinmayapti. Bizga qo‘ng‘iroq qiling.',
-      notify_failed: "Buyurtma restoranga yetib bormadi. Qayta urinib ko'ring yoki qo'ng'iroq qiling.",
+      notify_failed: "Buyurtma barga yetib bormadi. Qayta urinib ko'ring yoki qo'ng'iroq qiling.",
       network: "Server bilan aloqa yo'q. Internetni tekshirib, qayta urinib ko'ring.",
       default: "Nimadir xato ketdi. Qayta urinib ko'ring.",
     },
@@ -228,7 +226,7 @@ const I18N = {
 const storage = {
   get(key, fallback) {
     try {
-      const raw = localStorage.getItem(`madina.${key}`);
+      const raw = localStorage.getItem(`roots.${key}`);
       return raw == null ? fallback : JSON.parse(raw);
     } catch {
       return fallback;
@@ -236,7 +234,7 @@ const storage = {
   },
   set(key, value) {
     try {
-      localStorage.setItem(`madina.${key}`, JSON.stringify(value));
+      localStorage.setItem(`roots.${key}`, JSON.stringify(value));
     } catch {
       /* приватный режим — просто не сохраняем */
     }
@@ -343,18 +341,12 @@ function persist() {
 
 // ---------- Фрагменты разметки ----------
 
-function ratingBadge(item) {
-  if (!item.rating) return '';
-  const rev = item.reviews ? ` <span class="rev">(${esc(item.reviews)})</span>` : '';
-  return `<span class="pill rating"><span class="star" aria-hidden="true">★</span> ${esc(item.rating)}${rev}</span>`;
-}
-
 function actionHtml(item, big = false) {
   if (!item.available) return `<span class="off-label">${t('soldOut')}</span>`;
   const qty = state.cart[item.id] || 0;
   const name = esc(L(item.name));
   if (!qty && !big) {
-    return `<button type="button" class="add-btn" data-action="add" data-id="${item.id}" aria-label="${esc(t('addName', { name: L(item.name) }))}">${icons.plus}</button>`;
+    return `<button type="button" class="add-btn" data-action="add" data-id="${item.id}" aria-label="${esc(t('addName', { name: L(item.name) }))}">${icons.plus}<span aria-hidden="true">${esc(t('add'))}</span></button>`;
   }
   return `<div class="stepper" role="group" aria-label="${name}">
       <button type="button" data-action="dec" data-id="${item.id}" aria-label="${esc(t('less'))}">${icons.minus}</button>
@@ -367,16 +359,15 @@ function cardHtml(item) {
   const name = L(item.name);
   return `<article class="card${item.available ? '' : ' is-off'}" data-id="${item.id}">
     <button type="button" class="card-hit" data-action="open-item" data-id="${item.id}" aria-label="${esc(t('details', { name }))}"></button>
-    <div class="card-photo"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" width="960" height="720"></div>
+    <div class="card-photo"><img src="${esc(item.thumb || item.image)}" alt="" loading="lazy" decoding="async" width="480" height="480"></div>
     <div class="card-body">
       <h3 class="card-title">${esc(name)}</h3>
-      <div class="card-meta">
+      <p class="card-sub">${esc(L(item.ingredients) || L(item.description))}</p>
+      <div class="card-foot">
         <span class="price">${money(item.price)}</span>
-        <span class="pill">${icons.clock}${esc(item.time)} ${t('min')}</span>
+        <div class="card-action">${actionHtml(item)}</div>
       </div>
     </div>
-    ${ratingBadge(item)}
-    <div class="card-action">${actionHtml(item)}</div>
   </article>`;
 }
 
@@ -392,6 +383,19 @@ function emptyHtml(emoji, title, text, withButton = true) {
     ${withButton ? `<button type="button" class="btn btn-primary" data-action="nav" data-view="home">${esc(t('toMenu'))}</button>` : ''}</div>`;
 }
 
+/** Баннер акции: постер из data/restaurant.json → promo, под ним одна строка условий. */
+function promoHtml() {
+  const promo = state.data.restaurant?.promo;
+  const src = state.data.assets?.promo;
+  if (!promo || !src) return '';
+  const small = state.data.assets?.promoSmall;
+  const text = L(promo.text);
+  return `<section class="banner-wrap" aria-label="${esc(L(promo.title))}">
+      <div class="banner"><img src="${esc(src)}"${small ? ` srcset="${esc(small)} 900w, ${esc(src)} 1600w" sizes="(max-width: 560px) 100vw, 528px"` : ''} alt="${esc(L(promo.title))}" width="1600" height="671" fetchpriority="high"></div>
+      ${text ? `<p class="promo-line"><strong>${esc(L(promo.title))}.</strong> ${esc(text)}</p>` : ''}
+    </section>`;
+}
+
 // ---------- Экраны ----------
 
 const views = {
@@ -402,12 +406,9 @@ const views = {
     const chip = (id, emo, label) =>
       `<button type="button" class="chip" data-action="category" data-id="${id}" aria-pressed="${state.category === id}"><span class="emo" aria-hidden="true">${emo}</span>${esc(label)}</button>`;
     return `
-      <section class="banner">
-        <img src="${esc(state.data.assets?.hero || '/img/hero.webp')}" alt="" width="1092" height="374" fetchpriority="high">
-        <h1>${t('bannerTitle')}</h1>
-      </section>
+      ${promoHtml()}
       <div class="chips" role="group" aria-label="${esc(t('popular'))}">
-        ${chip('all', '🔥', t('all'))}
+        ${chip('all', '🌿', t('all'))}
         ${cats.map((c) => chip(c.id, c.icon, L(c.name))).join('')}
       </div>
       <h2 class="section-title">${esc(title)}</h2>
@@ -569,7 +570,7 @@ const views = {
       <div class="panel">
         <h2>${esc(t('restaurantInfo'))}</h2>
         <ul class="info-list">
-          <li><span aria-hidden="true">📍</span><span>${esc(address)}${L(r.landmark) ? `<br><span class="hint">${esc(L(r.landmark))}</span>` : ''}</span></li>
+          ${address ? `<li><span aria-hidden="true">📍</span><span>${esc(address)}${L(r.landmark) ? `<br><span class="hint">${esc(L(r.landmark))}</span>` : ''}</span></li>` : ''}
           ${L(r.hours) ? `<li><span aria-hidden="true">🕒</span><span>${esc(L(r.hours))}</span></li>` : ''}
           ${r.phone ? `<li><span aria-hidden="true">📞</span><a href="tel:${esc(r.phone)}">${esc(formatPhone(r.phone))}</a></li>` : ''}
           ${r.mapUrl ? `<li><span aria-hidden="true">🗺</span><a href="${esc(r.mapUrl)}" target="_blank" rel="noopener">${esc(t('onMap'))}</a></li>` : ''}
@@ -780,10 +781,10 @@ function renderSheet() {
     if (!item) return closeSheet();
     const qty = state.cart[item.id] || 0;
     sheet.setAttribute('aria-label', L(item.name));
-    sheet.innerHTML = `<div class="sheet-photo"><img src="${esc(item.image)}" alt="${esc(L(item.name))}" width="960" height="720">${ratingBadge(item)}</div>
+    sheet.innerHTML = `<div class="sheet-photo"><img src="${esc(item.image)}" alt="${esc(L(item.name))}" width="1000" height="1000"></div>
       <h2>${esc(L(item.name))}</h2>
       ${L(item.description) ? `<p class="desc">${esc(L(item.description))}</p>` : ''}
-      <div class="sheet-meta"><span class="price">${money(item.price)}</span><span class="pill">${icons.clock}${esc(item.time)} ${t('min')}</span></div>
+      <div class="sheet-meta"><span class="price">${money(item.price)}</span>${item.time ? `<span class="pill">${icons.clock}${esc(item.time)} ${t('min')}</span>` : ''}</div>
       ${
         !item.available
           ? `<span class="off-label">${t('soldOut')}</span>`
@@ -1149,10 +1150,10 @@ async function start() {
       tg.ready();
       tg.expand();
       if (tgVersion('6.1')) {
-        tg.setHeaderColor('#2b1c13');
-        tg.setBackgroundColor('#1d1714');
+        tg.setHeaderColor('#f1e8e5');
+        tg.setBackgroundColor('#f1e8e5');
       }
-      if (tgVersion('7.10')) tg.setBottomBarColor('#18120f');
+      if (tgVersion('7.10')) tg.setBottomBarColor('#f8f3f1');
       if (tgVersion('7.7')) tg.disableVerticalSwipes();
       if (useTgButtons) {
         tg.MainButton.onClick(() => mainHandler?.());
@@ -1166,7 +1167,7 @@ async function start() {
   try {
     state.data = await loadMenu();
   } catch {
-    $('#view').innerHTML = `<div class="empty"><div class="emo">🔥</div><h2>${esc(t('loadError'))}</h2>
+    $('#view').innerHTML = `<div class="empty"><div class="emo">🥤</div><h2>${esc(t('loadError'))}</h2>
       <button type="button" class="btn btn-primary" id="retry">${esc(t('retry'))}</button></div>`;
     $('#retry').addEventListener('click', () => location.reload());
     return;

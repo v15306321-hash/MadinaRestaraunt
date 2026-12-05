@@ -10,7 +10,10 @@ export const restaurant = readJson('restaurant.json');
 export const itemsById = new Map(menu.items.map((item) => [item.id, item]));
 
 validateMenu(menu);
-for (const item of menu.items) item.image = assetUrl(item.image);
+for (const item of menu.items) {
+  item.image = assetUrl(item.image);
+  if (item.thumb) item.thumb = assetUrl(item.thumb);
+}
 
 function validateMenu(m) {
   const categoryIds = new Set(m.categories.map((c) => c.id));
@@ -34,6 +37,8 @@ export function publicMenu(stopList = []) {
     restaurant: {
       name: restaurant.name,
       tagline: restaurant.tagline,
+      kind: restaurant.kind,
+      promo: restaurant.promo,
       city: restaurant.city,
       address: restaurant.address,
       landmark: restaurant.landmark,
@@ -45,7 +50,7 @@ export function publicMenu(stopList = []) {
       payments: restaurant.payments,
       delivery: restaurant.delivery,
     },
-    assets: { hero: assetUrl('/img/hero.webp') },
+    assets: { promo: assetUrl('/img/promo.webp'), promoSmall: assetUrl('/img/promo-900.webp') },
     categories: menu.categories,
     items: menu.items.map((item) => ({ ...item, available: !stopped.has(item.id) })),
   };

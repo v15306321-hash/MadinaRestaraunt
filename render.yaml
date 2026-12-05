@@ -1,6 +1,6 @@
 # Blueprint для Render: https://render.com/docs/blueprint-spec
 # Бесплатный план засыпает через 15 минут без запросов, а диск на нём очищается при перезапуске.
-# Для работы ресторана лучше plan: starter и постоянный диск (раскомментируйте блок disk).
+# Для работы бара лучше plan: starter и постоянный диск (раскомментируйте блок disk).
 services:
   - type: web
     name: madina-restaurant

@@ -1,8 +1,8 @@
 {
-  "name": "madina-restaurant",
+  "name": "roots-smoothie-bar",
   "version": "1.0.0",
   "private": true,
-  "description": "Сайт, Telegram-бот и Mini App с меню ресторана Madina (Алмалык)",
+  "description": "Сайт, Telegram-бот и Mini App с меню смузи-бара roots",
   "type": "module",
   "main": "src/index.js",
   "engines": {

@@ -20,14 +20,14 @@ const T = {
   start: {
     ru: (name) =>
       `Ассаламу алейкум${name ? `, ${name}` : ''}! 👋\n\n` +
-      'Это бот ресторана Madina в Алмалыке. Откройте меню, выберите шашлык — ' +
-      'заказ сразу попадёт на кухню, а статус мы пришлём сюда.',
+      'Это бот смузи-бара roots. Откройте меню, выберите смузи, матчу или торт — ' +
+      'заказ сразу попадёт к бармену, а статус мы пришлём сюда.',
     uz: (name) =>
       `Assalomu alaykum${name ? `, ${name}` : ''}! 👋\n\n` +
-      "Bu Olmaliqdagi Madina restoranining boti. Menyuni oching, shashlik tanlang — " +
-      "buyurtma darhol oshxonaga boradi, holatini esa shu yerga yuboramiz.",
+      'Bu roots smuzi-barining boti. Menyuni oching, smuzi, matcha yoki tort tanlang — ' +
+      'buyurtma darhol barmenga boradi, holatini esa shu yerga yuboramiz.',
   },
-  openMenu: { ru: '🍢 Открыть меню', uz: '🍢 Menyuni ochish' },
+  openMenu: { ru: '🥤 Открыть меню', uz: '🥤 Menyuni ochish' },
   menuHint: {
     ru: 'Нажмите кнопку ниже, чтобы открыть меню 👇',
     uz: 'Menyuni ochish uchun quyidagi tugmani bosing 👇',
@@ -37,10 +37,11 @@ const T = {
     uz: "Menyu tez orada shu yerda paydo bo'ladi. Hozircha telefon orqali buyurtma bering.",
   },
   help: {
-    ru: '/menu — открыть меню\n/contacts — адрес и телефон\n\nЗаказ оформляется прямо в меню: добавьте блюда в корзину и подтвердите.',
-    uz: "/menu — menyuni ochish\n/contacts — manzil va telefon\n\nBuyurtma menyuning o'zida rasmiylashtiriladi: taomlarni savatga qo'shing va tasdiqlang.",
+    ru: '/menu — открыть меню\n/contacts — адрес и телефон\n\nЗаказ оформляется прямо в меню: добавьте напитки и торты в корзину и подтвердите.',
+    uz: "/menu — menyuni ochish\n/contacts — manzil va telefon\n\nBuyurtma menyuning o'zida rasmiylashtiriladi: ichimlik va tortlarni savatga qo'shing va tasdiqlang.",
   },
-  contactsTitle: { ru: 'Ресторан Madina', uz: 'Madina restorani' },
+  contactsTitle: { ru: 'roots — смузи-бар', uz: 'roots — smuzi-bar' },
+  orderInMenu: { ru: 'Заказать можно прямо в меню — /menu', uz: 'Buyurtmani menyuda berish mumkin — /menu' },
   landmark: { ru: 'Ориентир', uz: "Mo'ljal" },
 };
 
@@ -54,12 +55,13 @@ export function contactsText(lang) {
   const e = escapeHtml;
   const lines = [`<b>${T.contactsTitle[lang]}</b>`];
   const address = [tr(r.city, lang), tr(r.address, lang)].filter(Boolean).join(', ');
-  lines.push(`📍 ${e(address)}`);
+  if (address) lines.push(`📍 ${e(address)}`);
   if (tr(r.landmark, lang)) lines.push(`🧭 ${T.landmark[lang]}: ${e(tr(r.landmark, lang))}`);
   if (tr(r.hours, lang)) lines.push(`🕒 ${e(tr(r.hours, lang))}`);
   if (r.phone) lines.push(`📞 ${e(formatPhone(r.phone))}`);
   if (r.mapUrl) lines.push(`🗺 <a href="${e(r.mapUrl)}">${lang === 'uz' ? 'Xaritada' : 'На карте'}</a>`);
   if (r.instagram) lines.push(`📷 <a href="https://instagram.com/${e(r.instagram.replace(/^@/, ''))}">Instagram</a>`);
+  if (lines.length === 1) lines.push(T.orderInMenu[lang]);
   return lines.join('\n');
 }
 
@@ -250,7 +252,7 @@ export function createBot({ store, botInfo } = {}) {
           ],
           { scope: { type: 'chat', chat_id: config.adminChatId } },
         )
-        .catch((err) => console.warn('[bot] команды для чата ресторана:', err.description || err.message));
+        .catch((err) => console.warn('[bot] команды для чата бара:', err.description || err.message));
     }
 
     const url = webAppUrl();
