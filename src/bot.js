@@ -47,9 +47,10 @@ const T = {
   landmark: { ru: 'Ориентир', uz: "Mo'ljal" },
 };
 
+/** Кнопка «Открыть меню» — зелёная (стиль success из Bot API). */
 function menuKeyboard(lang) {
   const url = webAppUrl();
-  return url ? new InlineKeyboard().webApp(T.openMenu[lang], url) : undefined;
+  return url ? new InlineKeyboard().webApp(T.openMenu[lang], url).success() : undefined;
 }
 
 export function contactsText(lang) {
