@@ -151,7 +151,7 @@ export function cookingTime(lines) {
 export const STATUSES = {
   new: { code: 'n', label: '🆕 Новый' },
   accepted: { code: 'a', label: '✅ Принят, готовится' },
-  ready: { code: 'r', label: '🍢 Готов' },
+  ready: { code: 'r', label: '🥤 Готов' },
   delivering: { code: 'd', label: '🚗 У курьера' },
   done: { code: 'f', label: '🏁 Завершён' },
   cancelled: { code: 'c', label: '❌ Отменён' },
@@ -162,7 +162,7 @@ export const MODE_BY_CODE = { h: 'here', t: 'takeaway', d: 'delivery' };
 
 const ACTION_LABELS = {
   accepted: '✅ Принять',
-  ready: '🍢 Готов',
+  ready: '🥤 Готов',
   delivering: '🚗 Передан курьеру',
   done: '🏁 Завершить',
   cancelled: '❌ Отменить',
@@ -184,6 +184,10 @@ export function nextActions(status, mode) {
 }
 
 export const actionLabel = (status) => ACTION_LABELS[status];
+
+/** Цвет кнопки по стилям Bot API: «Принять» зелёная, «Отменить» красная, остальные — обычные. */
+const ACTION_STYLES = { accepted: 'success', cancelled: 'danger' };
+export const actionStyle = (status) => ACTION_STYLES[status];
 
 /**
  * callback_data кнопки статуса. Всё нужное лежит в самой кнопке,
@@ -294,19 +298,19 @@ const CUSTOMER_TEXT = {
   },
   ready: {
     ru: (o) =>
-      o.mode === 'here' ? `🍢 Заказ №${o.no} готов — уже несём к вашему столу.` : `🍢 Заказ №${o.no} готов! Можно забирать.`,
+      o.mode === 'here' ? `🥤 Заказ №${o.no} готов — уже несём к вашему столу.` : `🥤 Заказ №${o.no} готов! Можно забирать.`,
     uz: (o) =>
       o.mode === 'here'
-        ? `🍢 №${o.no} buyurtma tayyor — stolingizga olib kelyapmiz.`
-        : `🍢 №${o.no} buyurtma tayyor! Olib ketishingiz mumkin.`,
+        ? `🥤 №${o.no} buyurtma tayyor — stolingizga olib kelyapmiz.`
+        : `🥤 №${o.no} buyurtma tayyor! Olib ketishingiz mumkin.`,
   },
   delivering: {
     ru: (o) => `🚗 Заказ №${o.no} передан курьеру и уже в пути.`,
     uz: (o) => `🚗 №${o.no} buyurtma kuryerga topshirildi va yo'lda.`,
   },
   done: {
-    ru: () => 'Спасибо за заказ! Приятного аппетита 🍢',
-    uz: () => 'Buyurtma uchun rahmat! Yoqimli ishtaha 🍢',
+    ru: () => 'Спасибо за заказ! Приятного аппетита 🥤',
+    uz: () => 'Buyurtma uchun rahmat! Yoqimli ishtaha 🥤',
   },
   cancelled: {
     ru: (o) => `❌ Заказ №${o.no} отменён.${o.phone ? ` Если есть вопросы — позвоните нам: ${formatPhone(o.phone)}.` : ''}`,

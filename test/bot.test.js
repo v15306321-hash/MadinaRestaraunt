@@ -84,6 +84,10 @@ test('новый заказ: сообщение в чат бара и подтв
     admin.payload.reply_markup.inline_keyboard[0].map((b) => b.text),
     ['✅ Принять', '❌ Отменить'],
   );
+  assert.deepEqual(
+    admin.payload.reply_markup.inline_keyboard[0].map((b) => b.style),
+    ['success', 'danger'],
+  );
   assert.equal(location.method, 'sendLocation');
   assert.equal(customer.payload.chat_id, 77);
   assert.match(customer.payload.text, new RegExp(`Заказ №${order.no} получен`));
@@ -104,6 +108,10 @@ test('кнопка статуса меняет последнюю строку �
   assert.deepEqual(
     edit.payload.reply_markup.inline_keyboard[0].map((b) => b.text),
     ['🚗 Передан курьеру', '❌ Отменить'],
+  );
+  assert.deepEqual(
+    edit.payload.reply_markup.inline_keyboard[0].map((b) => b.style),
+    [undefined, 'danger'],
   );
   const notify = calls.find((c) => c.method === 'sendMessage');
   assert.equal(notify.payload.chat_id, '77');

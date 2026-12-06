@@ -4,6 +4,7 @@ import { menu, restaurant } from './data.js';
 import {
   STATUSES,
   actionLabel,
+  actionStyle,
   cookingTime,
   customerText,
   formatAdminMessage,
@@ -72,6 +73,7 @@ function statusKeyboard(status, order) {
   const kb = new InlineKeyboard();
   for (const action of nextActions(status, order.mode)) {
     kb.text(actionLabel(action), statusCallbackData(action, order));
+    if (actionStyle(action)) kb.style(actionStyle(action));
   }
   return kb;
 }
