@@ -21,11 +21,13 @@ const T = {
     ru: (name) =>
       `Ассаламу алейкум${name ? `, ${name}` : ''}! 👋\n\n` +
       'Это бот смузи-бара roots. Откройте меню, выберите смузи, матчу или торт — ' +
-      'заказ сразу попадёт к бармену, а статус мы пришлём сюда.',
+      'заказ сразу попадёт к бармену, а статус мы пришлём сюда.\n\n' +
+      'Если хотите такого же бота, обращайтесь: @AvenueDigital',
     uz: (name) =>
       `Assalomu alaykum${name ? `, ${name}` : ''}! 👋\n\n` +
       'Bu roots smuzi-barining boti. Menyuni oching, smuzi, matcha yoki tort tanlang — ' +
-      'buyurtma darhol barmenga boradi, holatini esa shu yerga yuboramiz.',
+      'buyurtma darhol barmenga boradi, holatini esa shu yerga yuboramiz.\n\n' +
+      "Xuddi shunday bot kerak bo'lsa, murojaat qiling: @AvenueDigital",
   },
   openMenu: { ru: '🥤 Открыть меню', uz: '🥤 Menyuni ochish' },
   menuHint: {

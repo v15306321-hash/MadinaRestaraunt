@@ -61,6 +61,7 @@ test('/start присылает кнопку Mini App', async () => {
   });
   const msg = calls.find((c) => c.method === 'sendMessage');
   assert.match(msg.payload.text, /Assalomu alaykum, Азиз/);
+  assert.match(msg.payload.text, /murojaat qiling: @AvenueDigital$/);
   assert.equal(msg.payload.reply_markup.inline_keyboard[0][0].web_app.url, 'https://roots.example/app/');
 });
 
