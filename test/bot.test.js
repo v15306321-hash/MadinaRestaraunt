@@ -25,8 +25,10 @@ const service = createBot({
 // Вместо Telegram API — запись вызовов.
 const calls = [];
 let messageId = 500;
+let failPhoto = false;
 service.bot.api.config.use(async (prev, method, payload) => {
   calls.push({ method, payload });
+  if (failPhoto && method === 'sendPhoto') return { ok: false, error_code: 400, description: 'Bad Request: wrong file identifier' };
   const result =
     method === 'sendMessage'
       ? { message_id: ++messageId, date: 0, chat: { id: Number(payload.chat_id), type: 'private' }, text: payload.text }
@@ -46,7 +48,7 @@ const callbackUpdate = (data, { chatId = -1001, fromId = 9, text, entities } = {
   },
 });
 
-test('/start присылает кнопку Mini App', async () => {
+test('/start присылает постер roots с приветствием и кнопкой Mini App', async () => {
   calls.length = 0;
   await service.bot.handleUpdate({
     update_id: updateId++,
@@ -59,10 +61,32 @@ test('/start присылает кнопку Mini App', async () => {
       entities: [{ type: 'bot_command', offset: 0, length: 6 }],
     },
   });
-  const msg = calls.find((c) => c.method === 'sendMessage');
-  assert.match(msg.payload.text, /Assalomu alaykum, Азиз/);
-  assert.match(msg.payload.text, /murojaat qiling: @AvenueDigital$/);
+  const msg = calls.find((c) => c.method === 'sendPhoto');
+  assert.match(msg.payload.photo, /^https:\/\/roots\.example\/img\/poster\.jpg\?v=[0-9a-f]{10}$/);
+  assert.match(msg.payload.caption, /Assalomu alaykum, Азиз/);
+  assert.match(msg.payload.caption, /murojaat qiling: @AvenueDigital$/);
   assert.equal(msg.payload.reply_markup.inline_keyboard[0][0].web_app.url, 'https://roots.example/app/');
+  assert.equal(msg.payload.reply_markup.inline_keyboard[0][0].style, 'success');
+});
+
+test('/start без постера (Telegram не взял фото) присылает тот же текст сообщением', async () => {
+  calls.length = 0;
+  failPhoto = true;
+  await service.bot.handleUpdate({
+    update_id: updateId++,
+    message: {
+      message_id: 2,
+      date: 0,
+      chat: { id: 78, type: 'private', first_name: 'Лола' },
+      from: { id: 78, is_bot: false, first_name: 'Лола', language_code: 'ru' },
+      text: '/start',
+      entities: [{ type: 'bot_command', offset: 0, length: 6 }],
+    },
+  });
+  failPhoto = false;
+  const msg = calls.find((c) => c.method === 'sendMessage');
+  assert.match(msg.payload.text, /^Ассаламу алейкум, Лола!/);
+  assert.match(msg.payload.text, /обращайтесь: @AvenueDigital$/);
   assert.equal(msg.payload.reply_markup.inline_keyboard[0][0].style, 'success');
 });
 

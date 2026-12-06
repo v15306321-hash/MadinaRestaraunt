@@ -17,10 +17,15 @@
 .menu-group .rows > li { font-size: 16px; line-height: 24px; }
 .menu-group .rows > li > p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
 
-/* фото рядом с меню: 4:5, ведёт в заказ; при наведении фото чуть приближается внутри рамки */
-.menu-photo { display: block; overflow: clip; }
-.menu-photo > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 600ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { .menu-photo:hover > img { transform: scale(1.03); } }
+/* постер roots рядом с меню: целиком, без обрезки, ведёт в меню; при наведении чуть приближается внутри рамки */
+.menu-poster { display: block; }
+.menu-poster > img { object-fit: contain; transition: transform 600ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .menu-poster:hover > img { transform: scale(1.02); } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* планшет: группы напитков в две колонки, постер под ними по левой линии */
+  #menu .grid > .menu-group { grid-column: auto / span 6; }
+  .menu-poster > img { width: min(100%, 420px); margin-left: 0; }
+}
 
 /* блок «Как получить заказ» */
 .visit__mode { margin: 0; font: 500 16px/24px var(--font-text); }
@@ -45,11 +50,7 @@
 .close__word { line-height: 1.02; padding-top: 0.04em; }
 
 @media (max-width: 639px) {
-  /* телефон: фото у меню и торты — по два в ряд */
-  #menu .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #menu .grid > .menu-group { grid-column: 1 / -1; }
-  #menu .grid > .menu-photo { grid-column: auto; }
+  /* телефон: торты — по два в ряд */
   #cakes .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); }
   #cakes .goods-grid > .goods.tile { grid-column: auto; --tile-ratio: 4 / 5; }
-  #menu .menu-photo > img { aspect-ratio: 2 / 3; }
 }

@@ -44,7 +44,7 @@ const post = (path, body) =>
 test('GET /api/menu отдаёт меню, ссылки и стоп-лист', async () => {
   store.toggleStop('americano');
   const data = await (await fetch(`${base}/api/menu`)).json();
-  assert.equal(data.items.length, 19);
+  assert.equal(data.items.length, 23);
   assert.equal(data.items.find((i) => i.id === 'americano').available, false);
   assert.equal(data.items.find((i) => i.id === 'strawberry-matcha').available, true);
   assert.equal(data.links.bot, 'https://t.me/test_bot');

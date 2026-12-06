@@ -42,12 +42,16 @@
         "uz": "Qulupnayli matcha"
       },
       "description": {
-        "ru": "Слои: клубничное пюре, молоко и матча. Сверху свежая клубника.",
-        "uz": "Qatlamlar: qulupnay pyuresi, sut va matcha. Ustida yangi qulupnay."
+        "ru": "Слои нежной матчи и ягод.",
+        "uz": "Nozik matcha va rezavorlar qatlamlari."
       },
       "ingredients": {
         "ru": "клубника, молоко, матча",
         "uz": "qulupnay, sut, matcha"
+      },
+      "benefit": {
+        "ru": "Свежесть + тонус",
+        "uz": "Salqinlik + tonus"
       },
       "price": 45000,
       "image": "/img/menu/strawberry-matcha.webp",
@@ -114,6 +118,22 @@
       "popular": true
     },
     {
+      "id": "mango-berry-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Торт манго и ягоды",
+        "uz": "Mango va rezavor torti"
+      },
+      "description": {
+        "ru": "Ягодный и ванильный бисквит, ягодный крем и кусочки манго. Сверху клубника, манго и кокос.",
+        "uz": "Rezavorli va vanilli biskvit, rezavor krem va mango bo‘laklari. Ustida qulupnay, mango va kokos."
+      },
+      "price": 42000,
+      "image": "/img/menu/mango-berry-cake.webp",
+      "thumb": "/img/menu/mango-berry-cake-480.webp",
+      "popular": true
+    },
+    {
       "id": "berry-cake",
       "category": "cakes",
       "name": {
@@ -149,6 +169,21 @@
       "thumb": "/img/menu/green-480.webp",
       "time": "3–5",
       "popular": true
+    },
+    {
+      "id": "green-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Зелёный торт",
+        "uz": "Yashil tort"
+      },
+      "description": {
+        "ru": "Бисквит со шпинатом и киви, крем с маком, банан и ананас. Сверху киви и тыквенные семечки.",
+        "uz": "Ismaloq va kivili biskvit, ko‘knorli krem, banan va ananas. Ustida kivi va qovoq urug‘i."
+      },
+      "price": 42000,
+      "image": "/img/menu/green-cake.webp",
+      "thumb": "/img/menu/green-cake-480.webp"
     },
     {
       "id": "matcha-oreo",
@@ -189,16 +224,20 @@
       "id": "iced-latte",
       "category": "coffee",
       "name": {
-        "ru": "Айс-латте",
-        "uz": "Ays-latte"
+        "ru": "Айс латте",
+        "uz": "Ays latte"
       },
       "description": {
-        "ru": "Эспрессо и холодное молоко со льдом.",
-        "uz": "Espresso va muzli sovuq sut."
+        "ru": "Бодрящий кофейный микс.",
+        "uz": "Tetiklashtiruvchi qahva miksi."
       },
       "ingredients": {
         "ru": "эспрессо, молоко, лёд",
         "uz": "espresso, sut, muz"
+      },
+      "benefit": {
+        "ru": "Заряд + энергия",
+        "uz": "Quvvat + energiya"
       },
       "price": 32000,
       "image": "/img/menu/iced-latte.webp",
@@ -226,6 +265,21 @@
       "time": "3–5"
     },
     {
+      "id": "choco-coconut-cake",
+      "category": "cakes",
+      "name": {
+        "ru": "Торт шоколад и кокос",
+        "uz": "Shokolad va kokos torti"
+      },
+      "description": {
+        "ru": "Шоколадный бисквит, кокосовая начинка и шоколадный крем. Сверху кокосовые чипсы и шоколадная стружка.",
+        "uz": "Shokoladli biskvit, kokosli qatlam va shokoladli krem. Ustida kokos chipslari va shokolad qirindisi."
+      },
+      "price": 42000,
+      "image": "/img/menu/choco-coconut-cake.webp",
+      "thumb": "/img/menu/choco-coconut-cake-480.webp"
+    },
+    {
       "id": "matcha-oreo-cake",
       "category": "cakes",
       "name": {
@@ -244,16 +298,20 @@
       "id": "matcha-latte",
       "category": "matcha",
       "name": {
-        "ru": "Айс-матча латте",
-        "uz": "Ays-matcha latte"
+        "ru": "Зелёный матча-латте",
+        "uz": "Yashil matcha-latte"
       },
       "description": {
-        "ru": "Японская матча и холодное молоко со льдом.",
-        "uz": "Yapon matchasi va muzli sovuq sut."
+        "ru": "Мягкий классический вкус.",
+        "uz": "Yumshoq klassik ta’m."
       },
       "ingredients": {
         "ru": "матча, молоко, лёд",
         "uz": "matcha, sut, muz"
+      },
+      "benefit": {
+        "ru": "Баланс + восстановление",
+        "uz": "Muvozanat + tiklanish"
       },
       "price": 39000,
       "image": "/img/menu/matcha-latte.webp",
@@ -329,20 +387,48 @@
       "id": "blueberry-matcha",
       "category": "matcha",
       "name": {
-        "ru": "Матча с черникой",
-        "uz": "Chernikali matcha"
+        "ru": "Черничный бриз",
+        "uz": "Chernikali briz"
       },
       "description": {
-        "ru": "Черничное пюре, молоко и матча.",
-        "uz": "Chernika pyuresi, sut va matcha."
+        "ru": "С натуральной черникой и матчей.",
+        "uz": "Tabiiy chernika va matcha bilan."
       },
       "ingredients": {
         "ru": "черника, молоко, матча",
         "uz": "chernika, sut, matcha"
       },
+      "benefit": {
+        "ru": "Антиоксиданты + бодрость",
+        "uz": "Antioksidantlar + tetiklik"
+      },
       "price": 43000,
       "image": "/img/menu/blueberry-matcha.webp",
       "thumb": "/img/menu/blueberry-matcha-480.webp",
+      "time": "3–5"
+    },
+    {
+      "id": "strawberry-shake",
+      "category": "smoothie",
+      "name": {
+        "ru": "Клубничный шейк",
+        "uz": "Qulupnayli sheyk"
+      },
+      "description": {
+        "ru": "Нежный сливочный десерт.",
+        "uz": "Nozik qaymoqli desert."
+      },
+      "ingredients": {
+        "ru": "клубника, молоко, сливки",
+        "uz": "qulupnay, sut, qaymoq"
+      },
+      "benefit": {
+        "ru": "Питание + удовольствие",
+        "uz": "To‘yimlilik + huzur"
+      },
+      "price": 42000,
+      "image": "/img/menu/strawberry-shake.webp",
+      "thumb": "/img/menu/strawberry-shake-480.webp",
       "time": "3–5"
     },
     {

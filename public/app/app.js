@@ -784,6 +784,7 @@ function renderSheet() {
     sheet.innerHTML = `<div class="sheet-photo"><img src="${esc(item.image)}" alt="${esc(L(item.name))}" width="1000" height="1000"></div>
       <h2>${esc(L(item.name))}</h2>
       ${L(item.description) ? `<p class="desc">${esc(L(item.description))}</p>` : ''}
+      ${L(item.benefit) ? `<p class="benefit">${esc(L(item.benefit))}</p>` : ''}
       <div class="sheet-meta"><span class="price">${money(item.price)}</span>${item.time ? `<span class="pill">${icons.clock}${esc(item.time)} ${t('min')}</span>` : ''}</div>
       ${
         !item.available

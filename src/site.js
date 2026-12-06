@@ -51,6 +51,9 @@ const COPY = {
     cakesAside: (n) => `${capital(cakesWord(n))} кусочком. Нажмите на торт, и он попадёт в заказ.`,
     addTo: (name) => `Добавить «${name}» в заказ`,
     promoAlt: 'Башня из пяти стаканов смузи на чёрном фоне и надпись «Акция 1+1=3»',
+    posterAlt:
+      'Башня из пяти стаканов roots: черничный бриз, клубничная матча, айс латте, зелёный матча-латте и клубничный шейк',
+    posterLabel: 'Открыть меню напитков',
     aboutLabel: 'О roots',
     about:
       'Смузи в roots собирают <strong>слоями</strong>: ягоды, манго, матча и молоко видно сквозь стакан. К ним — {cakes} кусочком, а заказ уходит в Telegram без звонков.',
@@ -107,6 +110,9 @@ const COPY = {
     cakesAside: (n) => `${n} xil tort bo‘lagi. Tortni bosing — u buyurtmaga qo‘shiladi.`,
     addTo: (name) => `«${name}»ni buyurtmaga qo‘shish`,
     promoAlt: 'Qora fonda besh stakan smuzidan minora va «Aksiya 1+1=3» yozuvi',
+    posterAlt:
+      'roots’ning besh stakanidan minora: chernikali briz, qulupnayli matcha, ays latte, yashil matcha-latte va qulupnayli sheyk',
+    posterLabel: 'Ichimliklar menyusini ochish',
     aboutLabel: 'roots haqida',
     about:
       'roots’da smuzi <strong>qatlamlab</strong> tayyorlanadi: rezavorlar, mango, matcha va sut stakan ortidan ko‘rinib turadi. Ularga {cakes} bo‘lagi, buyurtma esa Telegram orqali — qo‘ng‘iroqsiz.',
@@ -125,8 +131,9 @@ const COPY = {
 };
 
 // Где какие фото: пять самых красивых — в ленте первого экрана (готовый файл /img/hero.webp),
-// дальше — в блоке заказа и рядом с меню напитков. Торты показаны все.
-const PHOTOS = { visit: 'matcha-latte', pair: ['green', 'matcha-oreo'] };
+// дальше — в блоке заказа; рядом с меню напитков — постер roots (/img/poster.webp), у тортов — первые восемь.
+const PHOTOS = { visit: 'matcha-latte' };
+const CAKES_ON_PAGE = 8;
 const CAKES = 'cakes';
 
 function plural(n, forms) {
@@ -444,7 +451,7 @@ ${header}
     </div>
   </section>`;
 
-  // ---------- 3. Напитки: две группы строками и два фото рядом ----------
+  // ---------- 3. Напитки: две группы строками и постер roots рядом ----------
   const groups = [drinkCats.slice(0, 1), drinkCats.slice(1)].filter((g) => g.length);
   const groupHtml = groups
     .map((cats) => {
@@ -459,7 +466,7 @@ ${header}
             `<li><span class="rows__name">${e(tr(i.name, lang))}</span><span class="rows__value"${assumed}>${e(formatPrice(i.price, lang))}</span>${i.ingredients ? `<p>${e(tr(i.ingredients, lang))}</p>` : ''}</li>`,
         )
         .join('\n            ');
-      return `<div class="menu-group span-3">
+      return `<div class="menu-group span-4">
           <p class="t-label">${e(label)}</p>
           <ul class="rows">
             ${rows}
@@ -467,7 +474,6 @@ ${header}
         </div>`;
     })
     .join('\n        ');
-  const pair = PHOTOS.pair.map((id) => byId.get(id)).filter(Boolean);
   const drinksSection = `
   <section class="section ground-surface" id="menu" style="--hm: 2" aria-labelledby="menu-h">
     <div class="wrap">
@@ -477,12 +483,7 @@ ${header}
       </div>
       <div class="grid grid--top">
         ${groupHtml}
-        ${pair
-          .map(
-            (item, n) =>
-              `<a class="pl-photo menu-photo span-3${n === 0 ? ' start-7' : ''}" href="${e(appHref(`add=${item.id}`))}" aria-label="${e(c.addTo(tr(item.name, lang)))}">${img(item, { sizes: '(max-width: 639px) 50vw, 282px' })}</a>`,
-          )
-          .join('\n        ')}
+        <a class="pl-photo pl-photo--end menu-poster span-4" href="${e(appHref())}" aria-label="${e(c.posterLabel)}" style="--pl-r: 0.6709; --pl-head: calc(1.25 * var(--t-h2) + var(--head-gap))"><img src="${assetUrl('/img/poster.webp')}" srcset="${assetUrl('/img/poster-640.webp')} 640w, ${assetUrl('/img/poster.webp')} 1000w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 420px, 384px" width="1000" height="1491" alt="${e(c.posterAlt)}" loading="lazy" decoding="async"></a>
       </div>
     </div>
   </section>`;
@@ -501,10 +502,10 @@ ${header}
     <div class="wrap">
       <div class="section-head head-row">
         <h2 id="cakes-h">${e(c.cakesTitle)}</h2>
-        <p class="head-aside">${e(c.cakesAside(cakes.length))}</p>
+        <p class="head-aside">${e(c.cakesAside(cakes.length))} <a class="link" href="${e(appHref())}">${e(c.fullMenu)}</a></p>
       </div>
       <div class="grid goods-grid">
-        ${cakes.slice(0, 8).map(cakeCard).join('\n        ')}
+        ${cakes.slice(0, CAKES_ON_PAGE).map(cakeCard).join('\n        ')}
       </div>
     </div>
   </section>`
@@ -538,7 +539,7 @@ ${header}
 <!-- place: roots, smoothie bar. Deal: brand colours from the client's photographs (blush backdrop #f1e8e5,
      espresso ink, matcha-green action); type garamond (EB Garamond / Jost: a serif to answer the roots wordmark);
      nav-split; footer-columns (footer-visit re-dealt: no address yet); rhythm surface-pairs; buttons block;
-     mark petal; the offer: pair; the place: not used (no room photographs, the cakes take its screen as goods);
+     mark petal; the offer: list + the roots poster; the place: not used (no room photographs, the cakes take its screen as goods);
      type moment: name (close-word); moment: word-highlight (photo-chapters not used: studio squares only). -->
 ${header}
 <main id="top">${hero}${visit}${drinksSection}${cakesSection}${promo}${about}

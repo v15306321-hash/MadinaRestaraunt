@@ -1,4 +1,5 @@
 import { Bot, InlineKeyboard } from 'grammy';
+import { assetUrl } from './assets.js';
 import { config, webAppUrl } from './config.js';
 import { menu, restaurant } from './data.js';
 import {
@@ -96,6 +97,9 @@ export function createBot({ store, botInfo } = {}) {
 
   const bot = new Bot(config.botToken, botInfo ? { botInfo } : undefined);
   let username = config.botUsername;
+  // Постер roots в приветствии. После первой отправки Telegram отдаёт file_id — дальше шлём по нему.
+  let posterFileId = '';
+  const posterUrl = () => (config.publicUrl.startsWith('https://') ? `${config.publicUrl}${assetUrl('/img/poster.jpg')}` : '');
 
   const isAdmin = (ctx) =>
     (config.adminChatId && String(ctx.chat?.id) === String(config.adminChatId)) ||
@@ -103,10 +107,24 @@ export function createBot({ store, botInfo } = {}) {
 
   // ---------- Гости ----------
 
+  // Приветствие: постер roots, под ним текст и зелёная кнопка меню. Не ушло фото — тот же текст без него.
   bot.command('start', async (ctx) => {
     const lang = langOf(ctx);
     const kb = menuKeyboard(lang);
-    await ctx.reply(T.start[lang](ctx.from?.first_name), { reply_markup: kb });
+    const text = T.start[lang](ctx.from?.first_name);
+    const photo = posterFileId || posterUrl();
+    let sent = false;
+    if (photo) {
+      try {
+        const msg = await ctx.replyWithPhoto(photo, { caption: text, reply_markup: kb });
+        posterFileId = msg?.photo?.at(-1)?.file_id || posterFileId;
+        sent = true;
+      } catch (err) {
+        posterFileId = '';
+        console.warn('[bot] постер в приветствии не отправлен:', err.description || err.message);
+      }
+    }
+    if (!sent) await ctx.reply(text, { reply_markup: kb });
     if (!kb) await ctx.reply(T.menuSoon[lang]);
   });
 
