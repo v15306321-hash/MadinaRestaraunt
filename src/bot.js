@@ -49,6 +49,32 @@ const T = {
   landmark: { ru: 'Ориентир', uz: "Mo'ljal" },
 };
 
+const GROUP_TYPES = ['group', 'supergroup'];
+const UPDATES = ['message', 'callback_query', 'my_chat_member'];
+
+/** Ответ на /id: в группе — её ID для ADMIN_CHAT_ID, в личке — личный ID для ADMIN_IDS. */
+export function idText(chat, from) {
+  const isOrdersChat = config.adminChatId && String(chat.id) === String(config.adminChatId);
+  const lines = [];
+  if (GROUP_TYPES.includes(chat.type)) {
+    lines.push(`ID этой группы: <code>${chat.id}</code>`);
+    lines.push(
+      isOrdersChat
+        ? '✅ Заказы приходят сюда.'
+        : 'Чтобы заказы приходили сюда, впишите это число целиком, вместе с минусом, в Render → Environment → <code>ADMIN_CHAT_ID</code> и сохраните.',
+    );
+    if (from) lines.push('', `Ваш личный ID: <code>${from.id}</code> — для <code>ADMIN_IDS</code> (стоп-лист и /today в личке с ботом).`);
+  } else {
+    lines.push(`Ваш личный ID: <code>${chat.id}</code>`);
+    lines.push(
+      isOrdersChat
+        ? '✅ Заказы приходят сюда, в личку.'
+        : 'Он подходит для <code>ADMIN_IDS</code>. Для заказов нужен ID группы бара: добавьте меня в группу и отправьте там /id.',
+    );
+  }
+  return lines.join('\n');
+}
+
 /** Кнопка «Открыть меню» — зелёная (стиль success из Bot API). */
 function menuKeyboard(lang) {
   const url = webAppUrl();
@@ -141,9 +167,15 @@ export function createBot({ store, botInfo } = {}) {
   bot.command('help', (ctx) => ctx.reply(T.help[langOf(ctx)]));
 
   // Узнать ID чата — нужен для ADMIN_CHAT_ID.
-  bot.command('id', (ctx) =>
-    ctx.reply(`chat id: <code>${ctx.chat.id}</code>\nuser id: <code>${ctx.from?.id}</code>`, { parse_mode: 'HTML' }),
-  );
+  // /id — подсказка, какое число вписать в ADMIN_CHAT_ID. Работает в любом чате.
+  bot.command('id', (ctx) => ctx.reply(idText(ctx.chat, ctx.from), { parse_mode: 'HTML' }));
+
+  // Бота добавили в группу — сразу пишем ID этой группы, чтобы не искать его вручную.
+  bot.on('my_chat_member', async (ctx) => {
+    const { chat, new_chat_member: member } = ctx.myChatMember;
+    if (!GROUP_TYPES.includes(chat.type) || !['member', 'administrator'].includes(member.status)) return;
+    await ctx.reply(idText(chat), { parse_mode: 'HTML' }).catch(() => {});
+  });
 
   // ---------- Сотрудники ----------
 
@@ -253,6 +285,25 @@ export function createBot({ store, botInfo } = {}) {
     }
   }
 
+  /** Проверка при запуске: находит ли Telegram чат из ADMIN_CHAT_ID. В логе — что именно не так. */
+  async function checkAdminChat() {
+    try {
+      const chat = await bot.api.getChat(config.adminChatId);
+      const name = chat.title || [chat.first_name, chat.last_name].filter(Boolean).join(' ');
+      console.log(`[bot] заказы приходят в чат «${name}» (${chat.type}, ${chat.id})`);
+      return true;
+    } catch (err) {
+      const moved = err.parameters?.migrate_to_chat_id;
+      console.warn(
+        `[bot] ADMIN_CHAT_ID=${config.adminChatId}: ${err.description || err.message}. ` +
+          (moved
+            ? `Группа стала супергруппой — впишите новый ID: ${moved}`
+            : `Добавьте @${username} в группу бара, отправьте там /id и впишите ID группы (число с минусом) в ADMIN_CHAT_ID.`),
+      );
+      return false;
+    }
+  }
+
   async function init() {
     const me = await bot.api.getMe();
     username = me.username;
@@ -265,7 +316,7 @@ export function createBot({ store, botInfo } = {}) {
     ];
     await bot.api.setMyCommands(guestCommands('ru'));
     await bot.api.setMyCommands(guestCommands('uz'), { language_code: 'uz' });
-    if (config.adminChatId) {
+    if (config.adminChatId && (await checkAdminChat())) {
       await bot.api
         .setMyCommands(
           [
@@ -288,11 +339,11 @@ export function createBot({ store, botInfo } = {}) {
     if (config.botMode === 'webhook') {
       await bot.api.setWebhook(`${config.publicUrl}/tg/${config.webhookSecret}`, {
         secret_token: config.webhookSecret,
-        allowed_updates: ['message', 'callback_query'],
+        allowed_updates: UPDATES,
       });
     } else {
       await bot.api.deleteWebhook();
-      bot.start({ allowed_updates: ['message', 'callback_query'] }).catch((err) => console.error('[bot] polling:', err.message));
+      bot.start({ allowed_updates: UPDATES }).catch((err) => console.error('[bot] polling:', err.message));
     }
   }
 

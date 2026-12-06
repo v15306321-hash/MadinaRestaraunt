@@ -165,3 +165,49 @@ test('стоп-лист переключается кнопкой', async () => 
   await service.bot.handleUpdate(callbackUpdate('sl:americano', { text: 'Стоп-лист' }));
   assert.deepEqual(store.stopList, []);
 });
+
+const groupCommand = (chatId, text = '/id') => ({
+  update_id: updateId++,
+  message: {
+    message_id: 900 + updateId,
+    date: 0,
+    chat: { id: chatId, type: 'supergroup', title: 'Бар' },
+    from: { id: 9, is_bot: false, first_name: 'Бармен' },
+    text,
+    entities: [{ type: 'bot_command', offset: 0, length: text.length }],
+  },
+});
+
+test('/id в группе заказов подтверждает, что заказы приходят сюда', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate(groupCommand(-1001));
+  const msg = calls.find((c) => c.method === 'sendMessage');
+  assert.match(msg.payload.text, /ID этой группы: <code>-1001<\/code>/);
+  assert.match(msg.payload.text, /✅ Заказы приходят сюда\./);
+});
+
+test('/id в другой группе подсказывает, что вписать в ADMIN_CHAT_ID', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate(groupCommand(-1002));
+  const msg = calls.find((c) => c.method === 'sendMessage');
+  assert.match(msg.payload.text, /ID этой группы: <code>-1002<\/code>/);
+  assert.match(msg.payload.text, /ADMIN_CHAT_ID/);
+  assert.match(msg.payload.text, /Ваш личный ID: <code>9<\/code>/);
+});
+
+test('бота добавили в группу — он сам присылает её ID', async () => {
+  calls.length = 0;
+  await service.bot.handleUpdate({
+    update_id: updateId++,
+    my_chat_member: {
+      chat: { id: -1003, type: 'supergroup', title: 'Новый бар' },
+      from: { id: 9, is_bot: false, first_name: 'Бармен' },
+      date: 0,
+      old_chat_member: { status: 'left', user: { id: 1, is_bot: true, first_name: 'roots' } },
+      new_chat_member: { status: 'member', user: { id: 1, is_bot: true, first_name: 'roots' } },
+    },
+  });
+  const msg = calls.find((c) => c.method === 'sendMessage');
+  assert.equal(msg.payload.chat_id, -1003);
+  assert.match(msg.payload.text, /ID этой группы: <code>-1003<\/code>/);
+});
