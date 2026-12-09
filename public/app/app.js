@@ -661,7 +661,7 @@ function setMainButton(text, handler, { disabled = false, progress = false } = {
   mainHandler = handler;
   if (useTgButtons) {
     const mb = tg.MainButton;
-    mb.setParams({ text, color: '#F28C28', text_color: '#FFFFFF', is_active: !disabled, is_visible: true });
+    mb.setParams({ text, color: '#4E6B2E', text_color: '#FFFFFF', is_active: !disabled, is_visible: true });
     if (progress) mb.showProgress(false);
     else mb.hideProgress();
     return;
